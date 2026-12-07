@@ -1,0 +1,5 @@
+*.md linguist-detectable=true
+
+* text eol=lf
+public/ binary
+public/img/avatar.png binary

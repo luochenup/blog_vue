@@ -1,0 +1,22 @@
+# Vercel rebuilds from source. Keep content/, scripts/ and patches/ available.
+node_modules
+.git
+.env
+.env.*
+!.env.example
+dist
+.output
+.vercel
+.data
+.nuxt
+.nitro
+.cache
+deploy
+*.log
+.tmp
+.temp
+.vscode
+.idea
+.DS_Store
+*.swp
+*.swo
