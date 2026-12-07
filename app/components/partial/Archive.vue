@@ -18,13 +18,12 @@ const auxDateLabel = computed(() => props.date
 
 <template>
 <li class="article-item">
-	<time :datetime="getLocaleDatetime(mainDate)" :title="getLocaleDatetime(mainDate)">{{ dateLabel }}</time>
-	<ZRawLink class="article-link gradient-card" :to :title="description">
-		<span class="article-title">
-			{{ title }}
-		</span>
-		<time v-if="useUpdated && isTimeDiffSignificant(date, updated)" class="aux-date" :datetime="getLocaleDatetime(date)" :title="getLocaleDatetime(date)">
-			&nbsp;{{ auxDateLabel }}</time>
+	<time class="article-date" :datetime="getIsoDatetime(mainDate)" :title="getLocaleDatetime(mainDate)">{{ dateLabel }}</time>
+	<ZRawLink class="article-link" :to :title="description">
+		<div class="article-text">
+			<span class="article-title">{{ title }}</span>
+			<time v-if="useUpdated && isTimeDiffSignificant(date, updated)" class="aux-date" :datetime="getIsoDatetime(date)" :title="getLocaleDatetime(date)">初稿 {{ auxDateLabel }}</time>
+		</div>
 		<NuxtImg v-if="image" class="article-cover" :src="image" :alt="title" loading="lazy" />
 	</ZRawLink>
 </li>
@@ -32,61 +31,69 @@ const auxDateLabel = computed(() => props.date
 
 <style lang="scss" scoped>
 .article-item {
-	display: flex;
-	align-items: center;
-	gap: 0.5em;
-	margin: 0.2em 0;
-	transition: all 0.2s;
-	animation: float-in 0.2s var(--delay) backwards;
-
-	@media (max-width: $breakpoint-mobile) {
-		font-size: 0.9em;
-	}
-
-	time {
-		display: inline-block;
-		opacity: 0.4;
-		font-family: var(--font-monospace);
-		transition: opacity 0.2s;
-
-		&.aux-date {
-			font-size: 0.8em;
-			vertical-align: middle;
-		}
-	}
-
-	&:hover > time {
-		opacity: 1;
-	}
+	display: grid;
+	grid-template-columns: 3.25rem minmax(0, 1fr);
+	align-items: baseline;
+	gap: 1rem;
+	border-bottom: 1px solid var(--c-border-light);
 }
 
-.article-title {
-	color: var(--c-text);
+.article-date {
+	font-family: var(--font-monospace);
+	font-size: 0.6875rem;
+	line-height: 1.8;
+	color: var(--c-text-2);
 }
 
 .article-link {
-	flex-grow: 1;
-	overflow: hidden;
-	padding: 0.3em 0.6em;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 1rem;
+	min-width: 0;
+	padding: 1.125rem 0;
+
+	&:hover .article-title { color: var(--c-primary); }
+
+	&:focus-visible {
+		outline: 2px solid var(--c-primary);
+		outline-offset: 3px;
+	}
+}
+
+.article-text { min-width: 0; }
+
+.article-title {
+	font-family: var(--font-serif);
+	font-size: 0.9375rem;
+	line-height: 1.8;
+	color: var(--c-text);
+	transition: color 0.15s;
+}
+
+.aux-date {
+	display: block;
+	margin-top: 0.3rem;
+	font-family: var(--font-monospace);
+	font-size: 0.625rem;
+	color: var(--c-text-2);
 }
 
 .article-cover {
-	position: absolute;
-	opacity: 0.8;
-	top: 0;
-	right: 0;
-	width: min(50%, 180px);
-	height: 100%;
-	margin: 0;
-	mask-image: linear-gradient(to right, transparent, #FFF7);
-	transition: all 0.2s;
+	flex-shrink: 0;
+	width: 64px;
+	height: 48px;
 	object-fit: cover;
-	z-index: -1;
+}
 
-	:hover > & {
-		opacity: 1;
-		width: 50%;
-		object-position: center 43.5%;
+@media (max-width: 480px) {
+	.article-item { gap: 0.65rem; }
+	.article-link { gap: 0.65rem; }
+	.article-title { font-size: 0.875rem; }
+
+	.article-cover {
+		width: 48px;
+		height: 40px;
 	}
 }
 </style>

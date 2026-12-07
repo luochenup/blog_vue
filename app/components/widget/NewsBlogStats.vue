@@ -1,11 +1,4 @@
 <script setup lang="ts">
-import { toZonedTime } from 'date-fns-tz'
-
-const appConfig = useAppConfig()
-const runtimeConfig = useRuntimeConfig()
-// 将服务器时区转换为博客指定时区
-const buildTime = toZonedTime(runtimeConfig.public.buildTime, appConfig.timezone)
-
 // 早报相关的统计数据
 const newsStats = computed(() => [{
 	label: '今日早报',
@@ -40,31 +33,43 @@ const zaobaoStats = computed(() => [{
 <template>
 <ZWidget card title="早报统计">
 	<div class="stats-section">
-		<div class="section-title">今日状态</div>
+		<div class="section-title">
+			今日状态
+		</div>
 		<div class="stats-horizontal">
-			<div 
-				v-for="(item, index) in newsStats" 
-				:key="index" 
+			<div
+				v-for="(item, index) in newsStats"
+				:key="index"
 				class="stats-item"
 				:title="item.tip"
 			>
-				<div class="stats-label">{{ item.label }}</div>
-				<div class="stats-value">{{ item.value }}</div>
+				<div class="stats-label">
+					{{ item.label }}
+				</div>
+				<div class="stats-value">
+					{{ item.value }}
+				</div>
 			</div>
 		</div>
 	</div>
-	
+
 	<div class="stats-section">
-		<div class="section-title">总体统计</div>
+		<div class="section-title">
+			总体统计
+		</div>
 		<div class="stats-horizontal">
-			<div 
-				v-for="(item, index) in zaobaoStats" 
-				:key="index" 
+			<div
+				v-for="(item, index) in zaobaoStats"
+				:key="index"
 				class="stats-item"
 				:title="item.tip"
 			>
-				<div class="stats-label">{{ item.label }}</div>
-				<div class="stats-value">{{ item.value }}</div>
+				<div class="stats-label">
+					{{ item.label }}
+				</div>
+				<div class="stats-value">
+					{{ item.value }}
+				</div>
 			</div>
 		</div>
 	</div>
@@ -72,72 +77,49 @@ const zaobaoStats = computed(() => [{
 </template>
 
 <style lang="scss" scoped>
-.stats-section {
-	margin-bottom: 1.5rem;
-	
-	&:last-child {
-		margin-bottom: 0;
-	}
-}
-
-.section-title {
-	font-size: 0.8rem;
-	color: var(--c-text-2);
-	margin-bottom: 0.75rem;
-	font-weight: 500;
-	text-align: center;
-	text-transform: uppercase;
-	letter-spacing: 0.5px;
-}
-
 .stats-horizontal {
-	display: flex;
-	justify-content: space-around;
-	align-items: center;
-	padding: 0.75rem 0.5rem;
-	gap: 0.5rem;
+	display: grid;
+	gap: 0;
 }
 
 .stats-item {
 	display: flex;
-	flex-direction: column;
-	align-items: center;
-	text-align: center;
-	flex: 1;
-	min-width: 0;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: 1rem;
+	padding: 0.6rem 0;
+
+	& + .stats-item { border-top: 1px solid var(--c-border); }
 }
 
 .stats-label {
-	font-size: 0.75rem;
+	flex-shrink: 0;
+	font-size: 0.6875rem;
+	line-height: 1.8;
 	color: var(--c-text-2);
-	line-height: 1.2;
-	margin-bottom: 0.4rem;
-	font-weight: normal;
 }
 
 .stats-value {
-	font-size: 0.85rem;
-	font-weight: 600;
-	color: var(--c-primary);
-	line-height: 1.2;
+	overflow-wrap: anywhere;
+	font-family: var(--font-serif);
+	font-size: 1.0625rem;
+	font-weight: 400;
+	line-height: 1.5;
+	text-align: right;
+	color: var(--c-text-1);
 }
 
-@media (max-width: 640px) {
-	.stats-horizontal {
-		flex-direction: column;
-		gap: 1rem;
-	}
-	
-	.stats-item {
-		flex: none;
-	}
-	
-	.stats-label {
-		font-size: 0.8rem;
-	}
-	
-	.stats-value {
-		font-size: 0.9rem;
-	}
+.stats-section + .stats-section {
+	margin-top: 1.25rem;
+	padding-top: 1rem;
+	border-top: 1px solid var(--c-border-light);
+}
+
+.section-title {
+	margin-bottom: 0.75rem;
+	font-size: 0.6875rem;
+	font-weight: 500;
+	letter-spacing: 0.08em;
+	color: var(--c-text-2);
 }
 </style>

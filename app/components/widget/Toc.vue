@@ -27,10 +27,10 @@ function hasActiveChild(entry: TocLink, activeId: string | null): boolean {
 		<span class="title">文章目录</span>
 		<!-- use <a> for anchor -->
 		<a href="#main-content" aria-label="返回开头">
-			<Icon name="ph:arrow-circle-up-bold" />
+			<Icon name="ph:arrow-up" />
 		</a>
 		<a href="#post-comments" aria-label="评论区">
-			<Icon name="ph:chat-circle-text-bold" />
+			<Icon name="ph:chat-circle-text" />
 		</a>
 	</template>
 
@@ -46,7 +46,7 @@ function hasActiveChild(entry: TocLink, activeId: string | null): boolean {
 				}"
 			>
 				<!-- 使用 <a> 确保键盘焦点切换 -->
-				<a :href="`#${entry?.id}`" :title="entry.text">{{ entry.text }}</a>
+				<a :href="`#${entry?.id}`" :title="entry.text" :aria-current="entry.id === activeTocItem ? 'location' : undefined">{{ entry.text }}</a>
 				<ReuseTemplate v-if="entry.children" :toc-item="entry.children" />
 			</li>
 		</ol>
@@ -61,66 +61,43 @@ function hasActiveChild(entry: TocLink, activeId: string | null): boolean {
 
 <style lang="scss" scoped>
 :deep(.widget-body) {
-	position: relative;
+	overflow-y: auto;
+	max-height: min(65vh, 40rem);
+	padding-left: 0.75rem;
+	border-left: 1px solid var(--c-border);
+	overscroll-behavior: contain;
+	scrollbar-width: thin;
 
-	&::before {
-		content: "";
-		position: absolute;
-		inset: 0.3rem;
-		width: 3px;
-		border-radius: 1rem;
-		background-color: var(--c-bg-3);
-	}
+	ol { margin: 0; }
+
+	ol ol { margin-left: 0.75rem; }
 
 	li {
-		opacity: 0.6;
-		margin-left: 0.8rem;
-		font-size: 0.94em;
-		color: var(--c-text);
-		transition: opacity 0.2s;
+		font-size: 0.75rem;
+		color: var(--c-text-2);
 
-		&:hover {
-			opacity: 0.94;
-		}
-
-		&.has-active, &.active {
-			opacity: 1;
-			font-size: 1em;
-		}
-
-		&.active::before {
-			content: "";
-			position: absolute;
-			left: 0.3rem;
-			margin: 0.2rem 0;
-			padding: 0.6rem 1.5px;
-			border-radius: 1rem;
-			background-color: var(--c-primary);
+		&.active > a {
+			border-left-color: var(--c-primary);
+			color: var(--c-primary);
 		}
 
 		a {
 			display: block;
-			overflow: hidden;
-			padding: 0.2em 0.5em;
-			border-radius: 0.5em;
-			white-space: nowrap;
-			text-overflow: ellipsis;
-			transition: all 0.2s;
+			overflow-wrap: anywhere;
+			padding: 0.35rem 0.5rem;
+			border-left: 2px solid transparent;
+			line-height: 1.8;
 
-			&:hover {
-				background-color: var(--c-bg-soft);
-			}
+			&:hover { color: var(--c-text-1); }
 		}
 	}
 }
 
-.title {
-	flex-grow: 1;
-}
+.title { flex-grow: 1; }
 
 .no-toc {
-	padding: 1em;
-	text-align: center;
-	color: var(--c-text-3);
+	padding: 0.5rem 0;
+	font-size: 0.75rem;
+	color: var(--c-text-2);
 }
 </style>

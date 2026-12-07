@@ -94,16 +94,35 @@ onBeforeUnmount(() => {
 
 <style lang="scss" scoped>
 .z-comment {
-	margin: 3rem 1rem;
+	margin: 2.75rem 0 1rem;
+	padding-top: 1rem;
+	border-top: 1px solid var(--c-text-1);
 
 	> h3 {
-		margin-top: 3rem;
-		font-size: 1.25rem;
+		font-family: var(--font-serif);
+		font-size: 1.375rem;
+		font-weight: 500;
+		line-height: 1.5;
+	}
+
+	> button {
+		min-height: 44px;
+		padding: 0.5rem 0;
+		border-bottom: 1px solid var(--c-primary);
+		font-size: 0.75rem;
+		color: var(--c-primary);
+	}
+
+	> button:focus-visible {
+		outline: 2px solid var(--c-primary);
+		outline-offset: 4px;
 	}
 }
 
 :deep(.twikoo-container) {
-	margin: 2em 0;
+	margin: 1.5rem 0;
+	font-size: 0.8125rem;
+	line-height: 1.8;
 
 	.tk-admin-container {
 		position: fixed;
@@ -111,37 +130,44 @@ onBeforeUnmount(() => {
 	}
 
 	.tk-input {
-		font-family: var(--font-monospace);
+		border-radius: 0;
+		box-shadow: none;
+		font-family: var(--font-family);
 	}
 
-	.tk-time {
-		color: var(--c-text-3);
+	.tk-meta-input, .tk-submit, .tk-preview-container {
+		border-radius: 0;
+		box-shadow: none;
 	}
+
+	.tk-time { color: var(--c-text-3); }
 
 	.tk-main {
+		min-width: 0;
 		margin-top: -0.1rem;
 	}
 
 	.tk-content {
+		overflow-wrap: anywhere;
 		margin-top: 0.1rem;
 
 		img {
-			border-radius: 0.5em;
+			max-width: 100%;
+			border-radius: 0;
 		}
 	}
 
 	.tk-comments-title, .tk-nick > strong {
-		font-family: var(--font-creative);
+		font-family: var(--font-family);
+		font-weight: 500;
 	}
 
 	pre {
-		border-radius: 0.5rem;
+		border-radius: 0;
 		font-size: 0.8125rem;
 	}
 
-	p {
-		margin: 0.2em 0;
-	}
+	p { margin: 0.2em 0; }
 
 	menu, ol, ul {
 		margin: 0.5em 0;
@@ -159,16 +185,12 @@ onBeforeUnmount(() => {
 	}
 
 	blockquote {
-		margin: 0.5em 0;
-		padding: 0.2em 0.5em;
-		border-left: 4px solid var(--c-border);
-		border-radius: 4px;
-		background-color: var(--c-bg-2);
-		font-size: 0.9rem;
+		margin: 0.75em 0;
+		padding: 0.2em 0.75em;
+		border-left: 2px solid var(--c-border-light);
+		font-size: 0.8125rem;
 
-		> .z-codeblock {
-			margin: 0 -0.8rem;
-		}
+		> .z-codeblock { margin: 0 -0.75rem; }
 	}
 
 	.tk-owo-emotion {
@@ -178,17 +200,16 @@ onBeforeUnmount(() => {
 	}
 
 	.tk-extras, .tk-footer {
-		font-size: 0.7rem;
+		font-size: 0.6875rem;
 		color: var(--c-text-3);
 	}
 
-	.tk-replies:not(.tk-replies-expand) {
-		mask-image: linear-gradient(#FFF 50%, transparent);
-	}
-
 	.tk-expand {
-		border-radius: 0.5rem;
-		transition: background-color 0.1s;
+		border-top: 1px solid var(--c-border-light);
+		border-radius: 0;
+		transition: color 0.15s;
+
+		&:hover { color: var(--c-primary); }
 	}
 }
 </style>

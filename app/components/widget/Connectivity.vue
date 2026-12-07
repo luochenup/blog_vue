@@ -31,23 +31,10 @@ const contentStyle = computed<CSSProperties>(() => ({
 
 <style lang="scss" scoped>
 :deep(.seasonal) {
-	position: relative;
-	z-index: 0;
-
-	&::before {
-		content: "";
-		position: absolute;
-		opacity: 0.2;
-		inset: 0;
-		border-radius: 0.8rem;
-		background: center / cover;
-		background-image: var(--seasonal-bg);
-		z-index: -1;
-	}
+	font-size: 0.75rem;
+	line-height: 1.9;
+	color: var(--c-text-2);
 }
 
-.seasonal-emoji::before, .seasonal-emoji::after {
-	// 文明用语😋
-	content: var(--seasonal-emoji, "\1F595");
-}
+.seasonal-emoji { color: var(--c-text-1); }
 </style>

@@ -58,57 +58,48 @@ const blogStats = computed(() => [{
 
 <style lang="scss" scoped>
 .stats-horizontal {
-	display: flex;
-	justify-content: space-around;
-	align-items: center;
-	padding: 1rem 0.5rem;
-	gap: 1rem;
+	display: grid;
+	gap: 0;
 }
 
 .stats-item {
 	display: flex;
-	flex-direction: column;
-	align-items: center;
-	text-align: center;
-	flex: 1;
-	min-width: 0;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: 1rem;
+	padding: 0.6rem 0;
+
+	& + .stats-item { border-top: 1px solid var(--c-border); }
 }
 
 .stats-label {
-	font-size: 0.8rem;
-	color: var(--c-text);
-	line-height: 1.2;
-	margin-bottom: 0.5rem;
-	font-weight: normal;
+	flex-shrink: 0;
+	font-size: 0.6875rem;
+	line-height: 1.8;
+	color: var(--c-text-2);
 }
 
 .stats-value {
-	font-size: 0.8rem;
-	font-weight: normal;
-	color: var(--c-text);
-	line-height: 1.2;
+	overflow-wrap: anywhere;
+	font-family: var(--font-serif);
+	font-size: 1.0625rem;
+	font-weight: 400;
+	line-height: 1.5;
+	text-align: right;
+	color: var(--c-text-1);
 }
 
-@media (max-width: 640px) {
-	.stats-horizontal {
-		flex-direction: column;
-		gap: 1.5rem;
-	}
+.stats-section + .stats-section {
+	margin-top: 1.25rem;
+	padding-top: 1rem;
+	border-top: 1px solid var(--c-border-light);
+}
 
-	.stats-item {
-		flex: none;
-	}
-
-	.stats-label {
-		font-size: 0.9rem;
-		color: var(--c-text);
-		font-weight: normal;
-	}
-
-	.stats-value {
-		font-size: 0.9rem;
-		color: var(--c-text);
-		font-weight: normal;
-	}
+.section-title {
+	margin-bottom: 0.75rem;
+	font-size: 0.6875rem;
+	font-weight: 500;
+	letter-spacing: 0.08em;
+	color: var(--c-text-2);
 }
 </style>

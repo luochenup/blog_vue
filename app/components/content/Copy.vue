@@ -56,91 +56,90 @@ onMounted(async () => {
 </script>
 
 <template>
-<code class="copy">
+<div class="copy">
 	<span v-if="showPrompt" class="prompt">{{ prompt }}</span>
 
 	<div
 		ref="code-input"
 		contenteditable="plaintext-only"
 		class="code scrollcheck-x"
+		role="textbox"
+		:aria-label="typeof prompt === 'string' && prompt !== '$' ? prompt : '可编辑的复制内容'"
 		spellcheck="false"
 		@beforeinput="beforeInput($event as InputEvent)"
 		@input="onInput($event as InputEvent)"
 		v-text="code"
 	/>
 
-	<button v-if="showUndo" class="operation" aria-label="恢复原始内容" @click="undo">
+	<button v-if="showUndo" type="button" class="operation" aria-label="恢复原始内容" @click="undo">
 		<Icon name="ph:arrow-u-up-left-bold" />
 	</button>
 
-	<button class="operation" aria-label="复制" @click="copy()">
+	<button type="button" class="operation" :aria-label="copied ? '已复制' : '复制'" @click="copy()">
 		<Icon :name="copied ? 'ph:check-bold' : 'ph:copy-bold'" />
 	</button>
-</code>
+</div>
 </template>
 
 <style lang="scss" scoped>
 .copy {
 	display: flex;
-	margin: 0.5rem 0;
-	border: 1px solid var(--c-border);
-	border-radius: 4px;
-	background-color: var(--ld-bg-card);
-	font-size: 0.8rem;
-	line-height: 2.5;
-	transition: border-color 0.2s;
+	align-items: center;
+	min-height: 3.25rem;
+	border-bottom: 1px solid var(--c-border);
+	font-family: var(--font-monospace);
+	font-size: 0.75rem;
+	line-height: 1.8;
+	transition: border-color 0.15s;
 
-	&:focus-within {
-		border-color: var(--c-primary);
-		outline: 0.2em solid var(--c-primary-soft);
+	&:focus-within { border-color: var(--c-primary); }
+}
 
-		.prompt {
-			border-right-color: var(--c-primary);
-			background-color: var(--c-primary-soft);
-			color: var(--c-primary);
-		}
+.prompt {
+	flex-shrink: 0;
+	min-width: 4em;
+	padding-right: 1rem;
+	font-family: var(--font-family);
+	font-size: 0.6875rem;
+	color: var(--c-text-2);
+}
+
+.code {
+	--fadeout-width: 3ch;
+	--scrollbar-height: 4px;
+
+	flex: 1;
+	position: relative;
+	overflow-x: auto;
+	min-width: 0;
+	padding: 0.75rem 0;
+	outline: none;
+	white-space: nowrap;
+	scrollbar-color: auto;
+	scrollbar-width: auto;
+
+	&::-webkit-scrollbar {
+		height: 4px;
+		background-color: transparent;
 	}
+}
 
-	.prompt {
-		flex-shrink: 0;
-		padding: 0 1em;
-		border-right: 1px solid var(--c-border);
-		border-radius: 3px 0 0 3px;
-		background-color: var(--c-bg-2);
-		color: var(--c-text-2);
-		transition: all 0.2s;
-	}
+.operation {
+	display: inline-flex;
+	flex-shrink: 0;
+	align-items: center;
+	justify-content: center;
+	width: 2.75rem;
+	min-height: 44px;
+	font-size: 1rem;
+	color: var(--c-text-2);
+	transition: color 0.15s;
 
-	.code {
-		--fadeout-width: 3ch;
-		--scrollbar-height: 4px;
+	&:hover { color: var(--c-primary); }
 
-		flex-grow: 1;
-		position: relative;
-		overflow-x: auto;
-		padding: 0 1em;
-		outline: none;
-		white-space: nowrap;
-		scrollbar-color: auto;
-		scrollbar-width: auto;
-
-		&::-webkit-scrollbar {
-			height: 4px;
-			background-color: transparent;
-		}
-	}
-
-	.operation {
-		flex-shrink: 0;
-		height: 2.5em;
-		margin-left: -0.5em;
-		padding: 0.5em;
-		color: var(--c-text-2);
-		transition: color, 0.2s;
-
-		&:hover {
-			color: var(--c-primary);
-		}
+	&:focus-visible {
+		outline: 2px solid var(--c-primary);
+		outline-offset: -4px;
 	}
 }
 </style>

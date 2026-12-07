@@ -22,8 +22,8 @@ defineProps<{
 details {
 	margin: 1em 0;
 	border: 1px solid var(--c-border);
-	border-radius: 0.5em;
-	background-color: var(--c-bg-2);
+	border-radius: 2px;
+	background-color: transparent;
 	font-size: 0.9em;
 	transition: height 0.2s;
 

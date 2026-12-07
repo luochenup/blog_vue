@@ -104,7 +104,7 @@ onMounted(async () => {
 .z-codeblock {
 	position: relative;
 	overflow: clip;
-	border-radius: 0.5em;
+	border-radius: 2px;
 	background-color: var(--c-bg-2);
 	font-size: 0.8125rem;
 	line-height: 1.4;
@@ -138,7 +138,7 @@ figcaption {
 
 	> .filename {
 		padding: 0.2em 0.8em;
-		border-radius: 0 0 0.5em 0.5em;
+		border-radius: 0;
 		background-color: var(--c-border);
 		word-break: break-all;
 	}
@@ -155,7 +155,7 @@ figcaption {
 		top: 0;
 		right: 0;
 		padding: 0 0.6em;
-		border-bottom-left-radius: 0.5em;
+		border-bottom-left-radius: 0;
 		background-color: var(--c-bg-2);
 		transition: opacity 0.2s;
 
@@ -216,7 +216,7 @@ pre {
 	inset: auto 0 0;
 	margin: 0.8em;
 	padding: 0.2em;
-	border-radius: 0.5em;
+	border-radius: 2px;
 	background-color: var(--c-bg-3);
 	text-align: center;
 	color: var(--c-text-2);

@@ -58,10 +58,11 @@ const title = computed(() => props.title || typeMap[props.type].title)
 <style lang="scss" scoped>
 .alert {
 	margin: 1em 0;
-	padding: 0.2em 0.8em;
-	background-image:
-		radial-gradient(circle at 4em -25em, var(--c-primary), transparent 30em),
-		linear-gradient(var(--c-primary) -2000%, transparent);
+	padding: 0.5rem 1rem;
+	border: 0;
+	border-left: 2px solid var(--c-primary);
+	border-radius: 0;
+	background-color: var(--c-bg-2);
 	font-size: 0.9em;
 
 	@supports (color: color-mix(in srgb, transparent, transparent)) {

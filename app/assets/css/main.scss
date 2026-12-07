@@ -97,13 +97,12 @@ img {
 
 .tippy-box {
 	padding: 0.3em 0.6em;
-	border-radius: 0.5em;
-	box-shadow: 0 0 1rem var(--ld-shadow);
+	border: 1px solid var(--c-border-light);
+	border-radius: 2px;
 	background-color: var(--ld-bg-card);
 	font-size: 0.8rem;
 	line-height: 1.4;
 	color: var(--c-text-2);
-	animation: float-in 0.2s;
 
 	&[data-state="hidden"] {
 		opacity: 0;
@@ -146,7 +145,8 @@ img {
 
 // 自定义 NuxtLoadingIndicator 样式
 .nuxt-loading-indicator {
-	background: var(--c-text-3) !important; // 使用主题变量，适应明暗主题
-	height: 2px !important; // 更细的高度
-	opacity: 0.8 !important; // 稍微透明一点
+	// 覆盖 NuxtLoadingIndicator 的内联样式。
+	opacity: 0.8 !important; /* stylelint-disable-line declaration-no-important */
+	height: 2px !important; /* stylelint-disable-line declaration-no-important */
+	background: var(--c-text-3) !important; /* stylelint-disable-line declaration-no-important */
 }

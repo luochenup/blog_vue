@@ -8,96 +8,69 @@ defineProps<{
 </script>
 
 <template>
-<h2 class="feed-label text-creative">
-	{{ label }}
-</h2>
-<section v-for="group in feeds" :key="group.name" class="feed-group">
-	<h3 class="feed-title text-creative">
-		{{ group.name }}
-	</h3>
-	<p class="feed-desc">
-		{{ group.desc }}
-	</p>
-	<TransitionGroup tag="menu" class="feed-list" appear name="float-in">
-		<li
-			v-for="entry in group.entries"
-			:key="entry.link"
-			:style="`--delay: ${(Math.random() * .8).toFixed(2)}s;`"
-			data-allow-mismatch="style"
-		>
-			<FeedCard v-bind="entry" />
-		</li>
-	</TransitionGroup>
+<section class="feed-directory" :aria-label="label">
+	<h2 class="feed-label">
+		{{ label }}
+	</h2>
+	<section v-for="group in feeds" :key="group.name" class="feed-group">
+		<header class="feed-group-heading">
+			<h3>{{ group.name }}</h3>
+			<p v-if="group.desc">
+				{{ group.desc }}
+			</p>
+		</header>
+		<ul class="feed-list" role="list">
+			<li v-for="entry in group.entries" :key="entry.link">
+				<FeedCard v-bind="entry" />
+			</li>
+		</ul>
+	</section>
 </section>
 </template>
 
 <style lang="scss" scoped>
+.feed-directory { margin-bottom: 2rem; }
+
 .feed-label {
-	margin: 2rem 1rem -1rem;
+	padding: 0.85rem 0;
+	border-bottom: 1px solid var(--c-border-light);
+	font-size: 0.75rem;
+	font-weight: 500;
+	letter-spacing: 0.06em;
 }
 
-.feed-group {
-	// position: relative;
-	container-type: inline-size;
-	margin: 2rem 1rem;
-}
+.feed-group { padding: 1.5rem 0 0; }
 
-.feed-title {
-	position: sticky;
-	opacity: 0.5;
-	top: 0;
-	margin-bottom: -0.3em;
-	mask-image: linear-gradient(#FFF 50%, transparent);
-	font-size: 5em;
-	font-weight: 800;
-	line-height: 1;
-	text-align: center;
-	color: transparent;
-	transition: color 0.2s;
-	z-index: -1;
-	-webkit-text-stroke: 1px var(--c-text-3);
+.feed-group-heading {
+	margin-bottom: 0.5rem;
 
-	&::selection, :hover > & {
-		color: var(--c-text-3);
+	h3 {
+		font-family: var(--font-serif);
+		font-size: 1.125rem;
+		font-weight: 500;
+		letter-spacing: 0.03em;
 	}
-}
 
-.feed-desc {
-	text-align: center;
-	color: var(--c-text-2);
+	p {
+		margin-top: 0.5rem;
+		font-size: 0.75rem;
+		line-height: 1.8;
+		color: var(--c-text-2);
+	}
 }
 
 .feed-list {
 	display: grid;
-	grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr));
-	gap: 0.2rem 0.5rem;
-	margin: 1rem auto;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	column-gap: 2rem;
+	margin: 0;
+	padding: 0;
+	list-style: none;
 
-	@mixin feed-narrow {
-		grid-template-columns: repeat(auto-fill, minmax(5rem, 1fr));
-		font-size: 0.9em;
-
-		:deep(.feed-card) {
-			flex-direction: column;
-			text-align: center;
-
-			.avatar.avatar {
-				margin: 0 0 0.2rem;
-			}
-		}
-	}
-
-	@media (max-width: $breakpoint-phone) {
-		@include feed-narrow;
-	}
-
-	@container (max-width: #{$breakpoint-phone}) {
-		@include feed-narrow;
-	}
+	li { min-width: 0; }
 }
 
-:deep(.feed-card.feed-card) {
-	width: auto;
-	margin: 0;
+@media (max-width: 640px) {
+	.feed-list { grid-template-columns: minmax(0, 1fr); }
 }
 </style>

@@ -20,11 +20,11 @@ onMounted(() => {
 	<ZhiluHeader class="sidebar-header" to="/" />
 
 	<nav class="sidebar-nav scrollcheck-y">
-		<div class="search-btn sidebar-nav-item gradient-card" @click="layoutStore.toggle('search')">
+		<button type="button" class="search-btn sidebar-nav-item" @click="layoutStore.toggle('search')">
 			<Icon name="ph:magnifying-glass-bold" />
 			<span class="nav-text">{{ word || '搜索' }}</span>
 			<span class="keycut widescreen-only">{{ keycut }}</span>
-		</div>
+		</button>
 
 		<template v-for="(group, groupIndex) in appConfig.nav" :key="groupIndex">
 			<h3 v-if="group.title">
@@ -54,130 +54,104 @@ onMounted(() => {
 #z-sidebar {
 	display: flex;
 	flex-direction: column;
+	border-right: 1px solid var(--c-border);
 	color: var(--c-text-2);
-
-	&:hover {
-		color: currentcolor;
-	}
 
 	@media (max-width: $breakpoint-mobile) {
 		position: fixed;
 		left: 0;
-		width: 320px;
+		width: 300px;
 		max-width: 100%;
-		background-color: var(--ld-bg-blur);
-		backdrop-filter: blur(0.5rem);
-		color: currentcolor;
+		background-color: var(--c-bg-1);
 		transform: translateX(-100%);
 		transition: transform 0.2s;
 		z-index: 100;
 
-		&.show {
-			box-shadow: 0 0 1rem var(--ld-shadow);
-			transform: none;
-		}
+		&.show { transform: none; }
 	}
 }
 
 #z-sidebar-bgmask {
 	position: fixed;
 	inset: 0;
-	background-color: #0003;
+	background-color: #0005;
 	transition: opacity 0.2s;
 	z-index: 100;
 
-	&.v-enter-from,
-	&.v-leave-to {
-		opacity: 0;
-	}
+	&.v-enter-from, &.v-leave-to { opacity: 0; }
 
-	@media (min-width: $breakpoint-mobile) {
-		display: none;
-	}
+	@media (min-width: $breakpoint-mobile) { display: none; }
 }
 
 .sidebar-nav {
 	flex-grow: 1;
-	padding: 0 5%;
-	font-size: 0.9em;
+	padding: 0 1.5rem;
+	font-size: 0.8125rem;
 
 	h3 {
-		margin: 2em 0 1em 1em;
+		margin: 1.75rem 0 0.75rem;
 		font: inherit;
-		color: var(--c-text-2);
+		font-size: 0.625rem;
+		letter-spacing: 0.1em;
+		color: var(--c-text-3);
 	}
 
-	li {
-		margin: 0.5em 0;
-	}
+	li { border-bottom: 1px solid var(--c-border); }
 }
 
 .sidebar-nav-item {
 	display: flex;
 	align-items: center;
-	gap: 0.5em;
-	padding: 0.5em 1em;
-	border-radius: 0.5em;
-	transition: all 0.2s;
+	gap: 0.75rem;
+	min-height: 46px;
+	padding: 0.65rem 0;
+	transition: color 0.2s;
 
-	&:hover,
-	&.router-link-active {
-		background-color: var(--c-bg-soft);
-		color: var(--c-text);
-	}
+	&:hover, &.router-link-active { color: var(--c-primary); }
 
 	&.router-link-active::after {
-		content: "⦁";
-		width: 1em;
-		text-align: center;
-		color: var(--c-text-3);
+		content: "";
+		width: 4px;
+		height: 4px;
+		border-radius: 50%;
+		background-color: var(--c-primary);
 	}
 
-	.iconify {
-		font-size: 1.5em;
-	}
-
-	.nav-text {
-		flex-grow: 1;
-	}
+	.iconify { font-size: 1.125rem; }
+	.nav-text { flex-grow: 1; }
 
 	.external-tip {
 		opacity: 0.5;
-		font-size: 1em;
+		font-size: 0.75rem;
 	}
 }
 
 .search-btn {
-	margin: 1rem 0;
-	outline: 1px solid var(--c-border);
-	outline-offset: -1px;
-	cursor: text;
-
-	&:hover {
-		outline-color: transparent;
-		background-color: transparent;
-	}
+	width: 100%;
+	margin-bottom: 1.25rem;
+	border-top: 1px solid var(--c-text-1);
+	border-bottom: 1px solid var(--c-text-1);
+	text-align: left;
+	cursor: pointer;
 
 	.nav-text {
-		opacity: 0.5;
+		overflow: hidden;
+		white-space: nowrap;
+		text-overflow: ellipsis;
 	}
 
 	.keycut {
-		opacity: 0.5;
-		padding: 0 0.2em;
-		border-radius: 0.2em;
-		background-color: var(--c-bg-soft);
-		font-size: 0.8em;
+		font-size: 0.625rem;
+		color: var(--c-text-3);
 	}
 }
 
 .sidebar-footer {
-	--gap: clamp(0.5rem, 3vh, 1rem);
-
 	display: grid;
-	gap: var(--gap);
-	padding: var(--gap);
-	font-size: 0.8em;
+	gap: 1rem;
+	margin: 1.5rem;
+	padding-top: 1rem;
+	font-size: 0.75rem;
 	text-align: center;
 	color: var(--c-text-2);
 }

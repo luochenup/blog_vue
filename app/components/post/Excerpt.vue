@@ -1,60 +1,37 @@
 <script setup lang="ts">
-const props = defineProps<{
+defineProps<{
 	excerpt: string
 }>()
-
-const appConfig = useAppConfig()
-
-const excerpt = ref(props.excerpt)
-const caret = ref('')
-
-if (appConfig.content.excerpt?.animation !== false) {
-	// onBeforeMount(() => {
-	excerpt.value = ''
-	// })
-	onMounted(async () => {
-		caret.value = appConfig.content.excerpt?.caret ?? '_'
-		for (const char of props.excerpt) {
-			excerpt.value += char
-			await delay(50)
-		}
-		caret.value = ''
-	})
-}
-
-if (import.meta.dev) {
-	watch(() => props.excerpt, (newExcerpt) => {
-		excerpt.value = newExcerpt
-	})
-}
 </script>
 
 <template>
-<div class="md-excerpt gradient-card">
-	<Icon name="ph:highlighter-bold" />{{ excerpt }}{{ caret }}
+<div class="md-excerpt">
+	<span class="excerpt-label">摘要</span>
+	<p>{{ excerpt }}</p>
 </div>
 </template>
 
 <style lang="scss" scoped>
-@keyframes fadein {
-	from { opacity: 0; }
-	to { opacity: 1; }
+.md-excerpt {
+	display: grid;
+	grid-template-columns: 2rem minmax(0, 1fr);
+	gap: 1rem;
+	margin: 1.75rem 0 2rem;
+	padding-bottom: 1.5rem;
+	border-bottom: 1px solid var(--c-border-light);
+	font-size: 0.875rem;
+	line-height: 1.9;
+	color: var(--c-text-2);
 }
 
-.md-excerpt {
-	margin: 1rem;
-	padding: 0.5rem;
-	font-size: 0.9em;
-	color: var(--c-text-2);
+.excerpt-label {
+	padding-top: 0.25rem;
+	font-size: 0.6875rem;
+	letter-spacing: 0.08em;
+	color: var(--c-primary);
+}
 
-	// animation: fadein 3s;
-
-	.iconify {
-		margin-right: 0.3em;
-	}
-
-	&:hover {
-		color: currentcolor;
-	}
+@media (max-width: 480px) {
+	.md-excerpt { gap: 0.75rem; }
 }
 </style>

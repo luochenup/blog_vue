@@ -36,16 +36,16 @@ const src = computed(() => getImgUrl(props.banner, props.mirror))
 
 	.link-banner-bg {
 		aspect-ratio: 2.4;
-		margin-bottom: -5%;
-		mask-image: linear-gradient(#FFF 50%, transparent);
+		margin-bottom: 0;
 		object-fit: cover;
 	}
 
 	.link-banner-info {
-		padding: 0.5em 1em;
+		padding: 1rem;
 	}
 
 	.link-banner-title {
+		font-family: var(--font-serif);
 		font-size: 1.2em;
 		color: var(--c-text);
 	}

@@ -17,152 +17,118 @@ const { copy, copied } = useCopy(shareText)
 </script>
 
 <template>
-<!-- 💩夸克浏览器，桌面端只有IE不支持 :has() 了 -->
-<div class="post-header" :class="{ 'has-cover': image, 'text-revert': cover_revert }">
-	<NuxtImg v-if="image" class="post-cover" :src="image" :alt="title" />
-	<div class="post-nav">
-		<div class="operations">
-			<ZButton
-				:icon="copied ? 'ph:check-bold' : 'ph:share-bold' "
-				@click="copy()"
-			>
-				文字分享
-			</ZButton>
-		</div>
-
-		<div v-if="!hideInfo" class="post-info">
-			<time
-				v-if="date"
-				v-tip="`创建于 ${getLocaleDatetime(props.date)}`"
-				:datetime="getIsoDatetime(date)"
-			>
-				<Icon name="ph:calendar-dots-bold" />
-				{{ getPostDate(props.date) }}
-			</time>
-
-			<time
-				v-if="isTimeDiffSignificant(date, updated, .999)"
-				v-tip="`修改于 ${getLocaleDatetime(props.updated)}`"
-				:datetime="getIsoDatetime(updated)"
-			>
-				<Icon name="ph:calendar-plus-bold" />
-				{{ getPostDate(props.updated) }}
-			</time>
-
-			<span v-if="categoryLabel" class="article-category">
-				<Icon :name="categoryIcon" />
-				{{ categoryLabel }}
-			</span>
-
-			<span class="wordcount">
-				<Icon name="ph:paragraph-bold" />
-				{{ formatNumber(readingTime?.words) }} 字
-			</span>
-		</div>
+<header class="post-header">
+	<div class="post-kicker">
+		<p>{{ appConfig.author.name }} <span aria-hidden="true">/</span> {{ categoryLabel || '文章' }}</p>
+		<button type="button" class="share-button" @click="copy()">
+			<Icon :name="copied ? 'ph:check' : 'ph:share-network'" aria-hidden="true" />
+			{{ copied ? '已复制' : '文字分享' }}
+		</button>
 	</div>
-
 	<h1 class="post-title" :class="getPostTypeClassName(type)">
-		{{ title }}
+		{{ title }}<span class="title-period" aria-hidden="true">。</span>
 	</h1>
-</div>
+	<div v-if="!hideInfo" class="post-info">
+		<time v-if="date" v-tip="`创建于 ${getLocaleDatetime(props.date)}`" :datetime="getIsoDatetime(date)">
+			<Icon name="ph:calendar-blank" aria-hidden="true" />{{ getPostDate(props.date) }}
+		</time>
+		<time v-if="isTimeDiffSignificant(date, updated, .999)" v-tip="`修改于 ${getLocaleDatetime(props.updated)}`" :datetime="getIsoDatetime(updated)">
+			<Icon name="ph:clock-counter-clockwise" aria-hidden="true" />更新于 {{ getPostDate(props.updated) }}
+		</time>
+		<span v-if="categoryLabel" class="article-category"><Icon :name="categoryIcon" aria-hidden="true" />{{ categoryLabel }}</span>
+		<span v-if="readingTime?.words" class="wordcount">{{ formatNumber(readingTime.words) }} 字</span>
+	</div>
+	<NuxtImg v-if="image" class="post-cover" :src="image" :alt="title" />
+</header>
 </template>
 
 <style lang="scss" scoped>
 .post-header {
+	border-top: 2px solid var(--c-text-1);
+	border-bottom: 1px solid var(--c-text-1);
+	color: var(--c-text-1);
+}
+
+.post-kicker {
 	display: flex;
-	flex-direction: column;
+	align-items: center;
 	justify-content: space-between;
 	gap: 1rem;
-	margin: 0.5rem;
-	border-radius: 1rem;
-	background-color: var(--c-bg-2);
-	color: var(--c-text);
+	min-height: 48px;
+	font-size: 0.6875rem;
+	letter-spacing: 0.06em;
+	color: var(--c-text-2);
 
-	@media (max-width: $breakpoint-mobile) {
-		margin: 0;
-		border-radius: 0;
-	}
-
-	&:hover .operations {
-		opacity: 1;
-	}
-
-	&.has-cover {
-		position: relative;
-		overflow: hidden;
-		min-height: 256px;
-		max-height: 320px;
-		color: white;
-		transition: font-size 0.2s;
-
-		&:hover {
-			font-size: 0.8em;
-		}
-
-		.post-info {
-			filter: drop-shadow(0 1px 2px #000);
-		}
-
-		.post-title {
-			background-image: linear-gradient(transparent, #0003, #0005);
-			text-shadow: 0 1px 1px #0003, 0 1px 2px #0003;
-
-			&.text-story {
-				text-align: center;
-			}
-		}
-
-		&.text-revert {
-			text-shadow: 0 0 2px #FFF, 0 1px 0.5em #FFF;
-			color: #333;
-
-			.post-title {
-				background-image: linear-gradient(transparent, #FFF3, #FFF5);
-			}
-		}
+	p span {
+		margin: 0 0.6rem;
+		color: var(--c-text-3);
 	}
 }
 
-.operations {
-	position: absolute;
-	opacity: 0;
-	right: 1em;
-	color: var(--c-text-1);
-	transition: opacity 0.2s;
-	z-index: 1;
-}
+.share-button {
+	display: inline-flex;
+	flex-shrink: 0;
+	align-items: center;
+	gap: 0.4rem;
+	min-height: 40px;
+	letter-spacing: 0;
+	transition: color 0.15s;
 
-.post-cover {
-	position: absolute;
-	inset: 0;
-	width: 100%;
-	height: 100%;
-	object-fit: cover;
+	&:hover { color: var(--c-primary); }
+
+	&:focus-visible {
+		outline: 2px solid var(--c-primary);
+		outline-offset: 3px;
+	}
 }
 
 .post-title {
-	padding: 0.8em 1rem;
-	font-size: 1.6em;
-	line-height: 1.2;
-	z-index: 1;
+	overflow-wrap: anywhere;
+	padding: 1.25rem 0 1.75rem;
+	font-family: var(--font-serif);
+	font-size: clamp(1.75rem, 3.5vw, 2.5rem);
+	font-weight: 600;
+	line-height: 1.6;
+	color: var(--c-text);
 }
 
-.post-nav {
-	position: relative;
-	opacity: 0.9;
-	padding: 0.8em 1rem;
+.title-period { color: var(--c-primary); }
 
-	// 如果在父级设置字体尺寸，会影响祖先字体尺寸改变的行为
-	// 并且设置相对尺寸会导致过渡
-	>* {
-		font-size: 0.8rem;
+.post-info {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.65rem 1.25rem;
+	padding-bottom: 1.5rem;
+	font-size: 0.6875rem;
+	line-height: 1.7;
+	color: var(--c-text-2);
+
+	time, span {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.4rem;
 	}
 
-	.post-info {
-		display: flex;
-		flex-wrap: wrap;
-		gap: 0.5em 1.2em;
-		column-gap: clamp(1em, 3%, 1.5em);
+	.iconify { font-size: 0.875rem; }
+}
+
+.article-category { color: var(--c-primary); }
+
+.post-cover {
+	display: block;
+	width: 100%;
+	max-height: 360px;
+	margin: 0 0 1.5rem;
+	object-fit: cover;
+}
+
+@media (max-width: 640px) {
+	.post-title {
+		padding: 1rem 0 1.5rem;
+		font-size: 1.75rem;
 	}
+	.post-info { gap: 0.5rem 1rem; }
+	.post-cover { max-height: 260px; }
+	.share-button { min-height: 44px; }
 }
 </style>

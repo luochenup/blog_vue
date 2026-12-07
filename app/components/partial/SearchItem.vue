@@ -36,16 +36,17 @@ const routePath = computed(() => props.originalPath || props.id)
 <style lang="scss" scoped>
 .search-item {
 	display: block;
-	margin: 0.5em;
-	padding: 0.5em 0.8em;
-	border-radius: 0.5em;
+	margin: 0 1.25rem;
+	padding: 1rem 0;
+	border-bottom: 1px solid var(--c-border);
 	transition: background-color 0.2s;
 
 	&.active {
-		background-color: var(--c-bg-soft);
+		color: var(--c-primary);
 	}
 
 	> .title {
+		font-family: var(--font-serif);
 		font-size: 1em;
 
 		> .badge {

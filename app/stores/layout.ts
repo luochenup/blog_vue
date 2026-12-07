@@ -25,8 +25,7 @@ export const useLayoutStore = defineStore('layout', () => {
 	}
 
 	const setAside = (widgets?: WidgetName[]) => {
-		if (widgets)
-			asideWidgets.value = widgets ?? []
+		asideWidgets.value = [...new Set(widgets ?? [])]
 	}
 
 	const isOpen = (key: LayoutSection) => open.value[key]

@@ -9,10 +9,10 @@ const appConfig = useAppConfig()
 
 <template>
 <div class="post-footer">
-	<section v-if="references" class="reference">
-		<div id="references" class="title text-creative">
+	<section v-if="references?.length" class="reference" aria-labelledby="references">
+		<h2 id="references" class="title">
 			参考链接
-		</div>
+		</h2>
 
 		<div class="content">
 			<ul>
@@ -25,10 +25,10 @@ const appConfig = useAppConfig()
 		</div>
 	</section>
 
-	<section class="license">
-		<div class="title text-creative">
+	<section class="license" aria-labelledby="license-title">
+		<h2 id="license-title" class="title">
 			许可协议
-		</div>
+		</h2>
 
 		<div class="content">
 			<p>
@@ -44,31 +44,39 @@ const appConfig = useAppConfig()
 
 <style lang="scss" scoped>
 .post-footer {
-	margin: 2rem 0.5rem;
-	border: 1px solid var(--c-border);
-	border-radius: 1rem;
-	background-color: var(--c-bg-2);
+	margin: 2.75rem 0 0;
+	border-top: 1px solid var(--c-text-1);
+	border-bottom: 1px solid var(--c-border-light);
 }
 
 section {
-	padding: 1rem;
+	padding: 1.25rem 0;
 
-	& + section {
-		border-top: 1px solid var(--c-border);
-	}
+	& + section { border-top: 1px solid var(--c-border-light); }
 }
 
 .title {
-	font-weight: bold;
+	font-size: 0.75rem;
+	font-weight: 500;
+	letter-spacing: 0.06em;
 	color: var(--c-text);
 }
 
 .content {
-	margin-top: 0.5em;
-	font-size: 0.9rem;
+	overflow-wrap: anywhere;
+	margin-top: 0.65rem;
+	font-size: 0.75rem;
+	line-height: 1.85;
+	color: var(--c-text-2);
 
-	li {
-		margin: 0.5em 0;
+	li + li { margin-top: 0.4rem; }
+
+	:deep(a) {
+		text-decoration: underline;
+		text-decoration-color: var(--c-border-light);
+		text-underline-offset: 0.25em;
+
+		&:hover { color: var(--c-primary); }
 	}
 }
 </style>

@@ -34,7 +34,7 @@ const src = computed(() => getImgUrl(props.icon, props.mirror))
 	width: 20rem;
 	max-width: 90%;
 	margin: 2rem auto;
-	padding: 0.5em 0.8em;
+	padding: 1rem;
 	font-size: 0.9em;
 	line-height: 1.4;
 
@@ -47,9 +47,10 @@ const src = computed(() => getImgUrl(props.icon, props.mirror))
 	.link-card-title {
 		display: -webkit-box;
 		overflow: hidden;
-		-webkit-box-orient: vertical;
+		font-family: var(--font-serif);
 		-webkit-line-clamp: 2;
 		line-clamp: 2;
+		-webkit-box-orient: vertical;
 	}
 
 	// 内部需要是块元素
@@ -66,7 +67,7 @@ const src = computed(() => getImgUrl(props.icon, props.mirror))
 		flex-shrink: 0;
 		height: 3rem;
 		max-width: 5rem;
-		border-radius: 0.5rem;
+		border-radius: 2px;
 		object-fit: cover;
 	}
 }

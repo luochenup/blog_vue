@@ -34,108 +34,109 @@ const yearlyWordCount = computed(() => {
 </script>
 
 <template>
-<div class="archive">
-	<ZOrderToggle
-		v-model:is-ascending="isAscending"
-		v-model:sort-order="sortOrder"
-		v-model:category="category"
-		:categories
-	/>
+<div class="editorial-page archive-page">
+	<EditorialHeader label="归档" title="时间的索引" description="把写过的文字，按年份慢慢翻阅。">
+		<template #meta>
+			{{ listCategorized.length }} 篇文章
+		</template>
+	</EditorialHeader>
+	<div class="archive-toolbar">
+		<ZOrderToggle
+			v-model:is-ascending="isAscending"
+			v-model:sort-order="sortOrder"
+			v-model:category="category"
+			:categories
+		/>
+	</div>
 
 	<section
 		v-for="[year, yearGroup] in listGrouped"
 		:key="year"
 		class="archive-group"
+		:aria-labelledby="`archive-year-${year}`"
 	>
-		<div class="archive-title text-creative">
-			<h2 class="archive-year">
-				{{ year }}
-			</h2>
-
-			<div class="archive-age">
-				<span>{{ Number(year) - birthYear }}</span>
-				<span class="age-label">岁</span>
+		<header class="archive-heading">
+			<div class="archive-year-group">
+				<h2 :id="`archive-year-${year}`" class="archive-year">
+					{{ year }}
+				</h2>
+				<span class="archive-age">{{ Number(year) - birthYear }} 岁</span>
 			</div>
-
-			<div class="archive-info">
-				<span>{{ yearlyWordCount[year] }}字</span>
-				<span>{{ yearGroup?.length }}篇</span>
-			</div>
-		</div>
-
-		<menu class="archive-list">
-			<TransitionGroup appear name="float-in">
-				<ZArchive
-					v-for="article, index in yearGroup"
-					:key="article.path"
-					v-bind="article"
-					:to="article.path"
-					:use-updated="sortOrder === 'updated'"
-					:style="{ '--delay': `${index * 0.03}s` }"
-				/>
-			</TransitionGroup>
-		</menu>
+			<p class="archive-info">
+				<span>{{ yearGroup?.length }} 篇</span><span>{{ yearlyWordCount[year] }} 字</span>
+			</p>
+		</header>
+		<ul class="archive-list">
+			<ZArchive
+				v-for="article in yearGroup"
+				:key="article.path"
+				v-bind="article"
+				:to="article.path"
+				:use-updated="sortOrder === 'updated'"
+			/>
+		</ul>
 	</section>
+	<p v-if="!listGrouped.length" class="archive-empty">
+		这一分类还没有留下记录。
+	</p>
 </div>
 </template>
 
 <style lang="scss" scoped>
-.archive {
-	margin: 1rem;
-	mask-image: linear-gradient(#FFF 50%, #FFF5);
+.archive-toolbar {
+	margin: 0.5rem 0 1.75rem;
+	border-bottom: 1px solid var(--c-border-light);
 }
 
 .archive-group {
-	margin: 1rem 0 3rem;
+	margin-bottom: 2.75rem;
 }
 
-.archive-title {
+.archive-heading {
 	display: flex;
-
-	// align-items: center;
+	align-items: baseline;
 	justify-content: space-between;
-	gap: 1em;
-	position: sticky;
-	opacity: 0.5;
-	top: 0;
-	font-size: min(1.5em, 5vw);
-	color: transparent;
-	transition: color 0.2s;
+	gap: 1rem;
+	padding-bottom: 0.875rem;
+	border-bottom: 1px solid var(--c-text-1);
+}
 
-	&::selection, :hover > & {
-		color: var(--c-text-3);
-	}
+.archive-year-group {
+	display: flex;
+	align-items: baseline;
+	gap: 1rem;
+}
 
-	:hover > & .archive-age {
-		opacity: 0;
-	}
+.archive-year {
+	font-family: var(--font-serif);
+	font-size: 1.75rem;
+	font-weight: 500;
+	line-height: 1.2;
+	color: var(--c-text);
+}
 
-	> .archive-year, .archive-age {
-		margin-bottom: -0.3em;
-		mask-image: linear-gradient(#FFF 50%, transparent);
-		font-size: 3em;
-		font-weight: 800;
-		line-height: 1;
-		z-index: -1;
-		-webkit-text-stroke: 1px var(--c-text-3);
-	}
+.archive-age, .archive-info {
+	font-size: 0.6875rem;
+	color: var(--c-text-2);
+}
 
-	> .archive-age {
-		position: absolute;
-		right: 0;
-		transition: opacity 0.2s;
+.archive-info {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: flex-end;
+	gap: 0.35rem 1rem;
+}
 
-		> .age-label {
-			font-size: 0.5em;
-			vertical-align: super;
-		}
-	}
+.archive-empty {
+	padding: 3rem 0;
+	font-size: 0.875rem;
+	text-align: center;
+	color: var(--c-text-2);
+}
 
-	> .archive-info {
-		display: flex;
-		flex-wrap: wrap;
-		justify-content: flex-end;
-		column-gap: 0.5em;
-	}
+@media (max-width: 480px) {
+	.archive-heading { gap: 0.75rem; }
+	.archive-year-group { gap: 0.75rem; }
+	.archive-info { column-gap: 0.5rem; }
 }
 </style>

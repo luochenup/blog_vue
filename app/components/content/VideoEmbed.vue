@@ -54,8 +54,8 @@ const src = computed(() => {
 .video {
 	overflow: hidden;
 	margin: 2rem auto;
-	border-radius: 0.8rem;
-	box-shadow: 0 2px 0.5rem var(--ld-shadow);
+	border: 1px solid var(--c-border);
+	border-radius: 2px;
 }
 
 iframe, video {

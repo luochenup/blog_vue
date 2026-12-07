@@ -8,24 +8,29 @@ defineProps<{
 
 <template>
 <section class="widget">
-	<header class="widget-title text-creative">
+	<header v-if="title || $slots.title" class="widget-title">
 		<slot name="title">
-			{{ title }}
+			<h2>{{ title }}</h2>
 		</slot>
 	</header>
 
-	<main :class="[contentClass, { 'widget-card': card }]">
+	<div :class="[contentClass, { 'widget-card': card }]">
 		<slot />
-	</main>
+	</div>
 </section>
 </template>
 
 <style lang="scss" scoped>
 .widget {
-	font-size: 0.9em;
+	min-width: 0;
+	padding-top: 1rem;
+	border-top: 1px solid var(--c-border-light);
+	font-size: 0.8125rem;
+	line-height: 1.8;
+	color: var(--c-text-1);
 
 	& + .widget {
-		margin-top: 1rem;
+		margin-top: 2rem;
 	}
 
 	> .widget-title {
@@ -33,26 +38,33 @@ defineProps<{
 		align-items: center;
 		justify-content: space-between;
 		gap: 0.5rem;
-		margin: 0.5rem;
+		margin: 0 0 1rem;
+		font-size: 0.75rem;
+		font-weight: 500;
+		letter-spacing: 0.08em;
 		color: var(--c-text-2);
 
-		a {
-			transition: color 0.2s;
+		h2 {
+			margin: 0;
+			font: inherit;
 		}
 
-		> [onclick]:hover, > [href]:hover {
+		:deep(a:hover) {
 			color: var(--c-primary);
 		}
 	}
 
 	> .widget-card {
-		padding: 0.2rem 0.8rem;
-		border-radius: 0.8rem;
-		background-color: var(--c-bg-2);
+		padding: 0;
 
-		:deep(:where(p, li)) {
-			margin: 0.5em 0;
+		:deep(p + p) {
+			margin-top: 0.75em;
 		}
+	}
+
+	:deep(:where(a, button):focus-visible) {
+		outline: 2px solid var(--c-primary);
+		outline-offset: 4px;
 	}
 }
 </style>

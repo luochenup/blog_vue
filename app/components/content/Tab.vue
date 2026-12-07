@@ -6,98 +6,94 @@ const props = defineProps<{
 	active?: number
 }>()
 
-// 使用 v-bind:active 以传递 Number 值
 const activeTab = ref(Number(props.active) || 1)
+const tabId = useId()
+
+function handleKeydown(event: KeyboardEvent) {
+	let nextTab = activeTab.value
+	if (event.key === 'ArrowRight')
+		nextTab = activeTab.value % props.tabs.length + 1
+	else if (event.key === 'ArrowLeft')
+		nextTab = (activeTab.value + props.tabs.length - 2) % props.tabs.length + 1
+	else if (event.key === 'Home')
+		nextTab = 1
+	else if (event.key === 'End')
+		nextTab = props.tabs.length
+	else
+		return
+	event.preventDefault()
+	activeTab.value = nextTab
+	const buttons = (event.currentTarget as HTMLElement).querySelectorAll<HTMLButtonElement>('[role="tab"]')
+	buttons[nextTab - 1]?.focus()
+}
 </script>
 
 <template>
-<div :class="{ center }">
-	<div class="tabs">
+<div class="tab-group" :class="{ center }">
+	<div class="tabs" role="tablist" @keydown="handleKeydown">
 		<button
 			v-for="(tab, tabIndex) in tabs"
+			:id="`${tabId}-tab-${tabIndex + 1}`"
 			:key="tabIndex"
+			type="button"
+			role="tab"
 			:class="{ active: activeTab === tabIndex + 1 }"
+			:aria-selected="activeTab === tabIndex + 1"
+			:aria-controls="`${tabId}-panel-${tabIndex + 1}`"
+			:tabindex="activeTab === tabIndex + 1 ? 0 : -1"
 			@click="activeTab = tabIndex + 1"
 		>
 			{{ tab }}
 		</button>
 	</div>
-	<div class="tab-content">
-		<!-- <Transition> -->
+	<div :id="`${tabId}-panel-${activeTab}`" class="tab-content" role="tabpanel" :aria-labelledby="`${tabId}-tab-${activeTab}`">
 		<slot :name="`tab${activeTab}`" />
-		<!-- </Transition> -->
 	</div>
 </div>
 </template>
 
 <style lang="scss" scoped>
-.float-in-leave-active {
-	position: revert;
-}
+.tab-group { width: 100%; }
 
-.center {
-	width: fit-content;
-	max-width: 100%;
-	margin-inline: auto;
-}
+.center { margin-inline: auto; }
 
 .tabs {
 	display: flex;
 	flex-wrap: wrap;
-	justify-content: center;
-	gap: 0.5em;
-	position: relative;
-	width: fit-content;
-	margin: 0 auto;
-	font-size: 0.9em;
-	line-height: 1.4;
+	gap: 1.5rem;
+	border-bottom: 1px solid var(--c-border-light);
+	font-size: 0.75rem;
+	line-height: 1.5;
 }
 
 button {
 	position: relative;
-	margin-bottom: 0.5em;
-	padding: 0.3em 0.5em;
-	border-radius: 0.4em;
+	min-height: 44px;
+	padding: 0.75rem 0;
 	color: var(--c-text-2);
-	transition: all 0.2s;
+	transition: color 0.2s;
 
-	&:hover {
-		background-color: var(--c-bg-soft);
-		color: var(--c-text);
-	}
+	&:hover { color: var(--c-primary); }
 
-	&::before, &::after {
-		display: block;
-		position: absolute;
-		right: 0.8em;
-		bottom: -0.5em;
-		left: 0.8em;
-		height: 2px;
-		border-radius: 1em;
-		pointer-events: none;
-	}
-
-	&::after {
-		content: "";
-		right: -0.8em;
-		left: -0.8em;
-		background-color: var(--c-border);
+	&:focus-visible {
+		outline: 2px solid var(--c-primary);
+		outline-offset: 4px;
 	}
 
 	&.active {
-		box-shadow: 0 1px 0.5em var(--ld-shadow);
-		background-color: var(--ld-bg-card);
-		color: var(--c-text);
+		color: var(--c-text-1);
 
-		&::before {
+		&::after {
 			content: "";
+			position: absolute;
+			right: 0;
+			bottom: -1px;
+			left: 0;
+			height: 2px;
 			background-color: var(--c-primary);
-			z-index: 1;
 		}
 	}
 }
 
-.tab-content {
-	padding: 0.5em 0;
-}
+.tab-content { padding: 1.5rem 0; }
 </style>

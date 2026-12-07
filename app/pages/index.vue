@@ -25,53 +25,76 @@ useSeoMeta({ title: () => (page.value > 1 ? `第${page.value}页` : '') })
 <template>
 <div class="page-view">
 	<div class="mobile-only">
-		<!-- 若不包裹，display: none 在 JS 加载后才有足够优先级 -->
 		<ZhiluHeader to="/" />
 	</div>
+	<div class="editorial-page home-page">
+		<EditorialHeader label="文章" title="文字与思考" description="记录技术实践，也写生活中的观察。">
+			<template #meta>
+				{{ listSorted.length }} 篇记录
+			</template>
+		</EditorialHeader>
 
-	<!-- 精选文章轮播模块 -->
-	<div class="featured-section">
-		<LazyWidgetFeaturedArticlesCarousel />
-	</div>
+		<section class="featured-section" aria-label="精选文章">
+			<LazyWidgetFeaturedArticlesCarousel />
+		</section>
 
-	<div class="post-list">
-		<div class="toolbar">
+		<section class="post-list" aria-label="文章列表">
+			<div class="list-heading">
+				<h2>{{ category || '全部文章' }} <span>{{ listCategorized.length }} 篇</span></h2>
+			</div>
 			<ZOrderToggle
 				v-model:is-ascending="isAscending"
 				v-model:sort-order="sortOrder"
 				v-model:category="category"
 				:categories
 			/>
-		</div>
 
-		<TransitionGroup name="float-in">
 			<ZArticle
-				v-for="article, index in listPaged"
+				v-for="article in listPaged"
 				:key="article.path"
 				v-bind="article"
 				:to="article.path"
 				:use-updated="sortOrder === 'updated'"
-				:style="{ '--delay': `${index * 0.05}s` }"
 			/>
-		</TransitionGroup>
-
-		<ZPagination v-model="page" :total-pages />
+			<p v-if="!listPaged.length" class="empty-list">
+				这一分类还没有文章。
+			</p>
+			<ZPagination v-model="page" :total-pages />
+		</section>
 	</div>
 </div>
 </template>
 
 <style lang="scss" scoped>
-.toolbar {
-	display: flex;
-	align-items: center;
-	justify-content: space-between;
-}
-
 .featured-section {
-	margin-bottom: 0.5rem;
+	margin: 1.75rem 0 2.5rem;
 }
 
-.post-list {
-	margin: 0.5rem 1rem 1rem 1rem;
+.list-heading {
+	padding-bottom: 0.75rem;
+	border-bottom: 1px solid var(--c-text-1);
+
+	h2 {
+		display: flex;
+		align-items: baseline;
+		gap: 0.75rem;
+		font-size: 0.8125rem;
+		font-weight: 500;
+		letter-spacing: 0.06em;
+	}
+
+	span {
+		font-size: 0.6875rem;
+		font-weight: 400;
+		letter-spacing: 0;
+		color: var(--c-text-2);
+	}
+}
+
+.empty-list {
+	padding: 3rem 0;
+	font-size: 0.875rem;
+	text-align: center;
+	color: var(--c-text-2);
 }
 </style>

@@ -2,147 +2,133 @@
 const appConfig = useAppConfig()
 const blogConfig = useBlogConfig()
 
-// 自我介绍数据
 const aboutMe = {
-  name: blogConfig.author.name,
-  avatar: blogConfig.author.avatar || appConfig.header.logo,
-  bio: blogConfig.author.bio || '热爱技术，热爱生活',
-  tags: ['开发者', '博主', '学习者'],
-  social: [
-    { icon: 'ph:github-logo-bold', text: 'GitHub', url: 'https://github.com/luochenup' },
-    { icon: 'ri:qq-line', text: 'QQ', url: 'tencent://AddContact/?fromId=50&fromSubId=1&subcmd=all&uin=969488647' },
-    { icon: 'ph:envelope-simple-bold', text: 'Email', url: `mailto:${blogConfig.author.email}` },
-  ]
+	name: blogConfig.author.name,
+	avatar: blogConfig.author.avatar || appConfig.header.logo,
+	bio: blogConfig.author.bio || '热爱技术，热爱生活',
+	tags: ['OceanBase', 'Java 后端', '生活随笔'],
+	social: [
+		{ icon: 'ph:github-logo', text: 'GitHub', url: 'https://github.com/luochenup' },
+		{ icon: 'ph:chat-circle-dots', text: 'QQ', url: 'tencent://AddContact/?fromId=50&fromSubId=1&subcmd=all&uin=969488647' },
+		{ icon: 'ph:envelope-simple', text: 'Email', url: `mailto:${blogConfig.author.email}` },
+	],
 }
 </script>
 
 <template>
-  <div class="about-me">
-    <div class="avatar-section">
-      <NuxtImg
-        :src="aboutMe.avatar"
-        class="avatar"
-        :alt="aboutMe.name"
-      />
-      <div class="name">{{ aboutMe.name }}</div>
-      <div class="bio">{{ aboutMe.bio }}</div>
-    </div>
-    
-    <div class="tags-section">
-      <span
-        v-for="(tag, index) in aboutMe.tags"
-        :key="index"
-        class="tag"
-      >
-        {{ tag }}
-      </span>
-    </div>
-    
-    <div class="social-section">
-      <a
-        v-for="(social, index) in aboutMe.social"
-        :key="index"
-        :href="social.url"
-        :title="social.text"
-        target="_blank"
-        rel="noopener nofollow"
-        class="social-link"
-      >
-        <Icon :name="social.icon" />
-      </a>
-    </div>
-  </div>
+<section class="about-me" aria-label="关于博主">
+	<p class="about-label">
+		关于博主
+	</p>
+	<div class="profile-heading">
+		<NuxtImg :src="aboutMe.avatar" class="avatar" :alt="aboutMe.name" width="40" height="40" loading="lazy" />
+		<NuxtLink to="/about" class="name">
+			{{ aboutMe.name }}
+		</NuxtLink>
+	</div>
+	<p class="bio">
+		{{ aboutMe.bio }}
+	</p>
+	<ul class="tags-section" aria-label="关注领域">
+		<li v-for="tag in aboutMe.tags" :key="tag">
+			{{ tag }}
+		</li>
+	</ul>
+	<div class="social-section">
+		<a v-for="social in aboutMe.social" :key="social.text" :href="social.url" :title="social.text" :aria-label="social.text" target="_blank" rel="noopener noreferrer nofollow" class="social-link">
+			<Icon :name="social.icon" aria-hidden="true" />
+		</a>
+		<NuxtLink to="/about" class="about-link">
+			更多关于我 <Icon name="ph:arrow-right" aria-hidden="true" />
+		</NuxtLink>
+	</div>
+</section>
 </template>
 
 <style lang="scss" scoped>
 .about-me {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 1rem;
-  padding: 1.5rem;
-  text-align: center;
-  color: var(--c-text);
+	padding: 1.25rem 0;
+	border-top: 1px solid var(--c-border-light);
+	color: var(--c-text-1);
 }
 
-.avatar-section {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.5rem;
+.about-label {
+	margin-bottom: 1.25rem;
+	font-size: 0.6875rem;
+	letter-spacing: 0.06em;
+	color: var(--c-text-2);
+}
+
+.profile-heading {
+	display: flex;
+	align-items: center;
+	gap: 0.875rem;
 }
 
 .avatar {
-  width: 4rem;
-  height: 4rem;
-  border-radius: 50%;
-  box-shadow: 0 4px 12px var(--ld-shadow);
-  transition: transform 0.3s ease;
-  
-  &:hover {
-    transform: scale(1.05);
-  }
+	flex-shrink: 0;
+	width: 40px;
+	height: 40px;
+	border: 1px solid var(--c-border);
+	border-radius: 50%;
+	object-fit: cover;
 }
 
 .name {
-  font-family: AlimamaFangYuanTi, "Noto Sans SC", sans-serif;
-  font-size: 1.2rem;
-  font-weight: 600;
-  color: var(--c-text);
+	font-family: var(--font-serif);
+	font-size: 1.125rem;
+	font-weight: 500;
 }
 
 .bio {
-  font-size: 0.9rem;
-  color: var(--c-text-2);
-  line-height: 1.4;
+	margin: 1rem 0;
+	font-size: 0.75rem;
+	line-height: 1.9;
+	color: var(--c-text-2);
 }
 
 .tags-section {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-  justify-content: center;
-}
-
-.tag {
-  padding: 0.25rem 0.75rem;
-  border-radius: 1rem;
-  background-color: var(--c-bg-soft);
-  color: var(--c-text-2);
-  font-size: 0.8rem;
-  transition: all 0.2s ease;
-  
-  &:hover {
-    background-color: var(--c-bg-mute);
-    color: var(--c-text);
-  }
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem 0.875rem;
+	font-size: 0.625rem;
+	color: var(--c-text-2);
 }
 
 .social-section {
-  display: flex;
-  gap: 1rem;
-  margin-top: 0.5rem;
+	display: flex;
+	align-items: center;
+	gap: 0.75rem;
+	margin-top: 1.25rem;
+	padding-top: 0.5rem;
+	border-top: 1px solid var(--c-border);
 }
 
 .social-link {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 2.5rem;
-  height: 2.5rem;
-  border-radius: 50%;
-  background-color: var(--c-bg-soft);
-  color: var(--c-text-2);
-  transition: all 0.2s ease;
-  
-  &:hover {
-    background-color: var(--c-bg-mute);
-    color: var(--c-text);
-    transform: translateY(-2px);
-  }
-  
-  .iconify {
-    font-size: 1.2rem;
-  }
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-height: 36px;
+	font-size: 1rem;
+	color: var(--c-text-2);
+	transition: color 0.2s;
+
+	&:hover { color: var(--c-primary); }
+}
+
+.about-link {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.3rem;
+	margin-left: auto;
+	font-size: 0.625rem;
+	color: var(--c-text-2);
+
+	&:hover { color: var(--c-primary); }
+}
+
+a:focus-visible {
+	outline: 2px solid var(--c-primary);
+	outline-offset: 4px;
 }
 </style>

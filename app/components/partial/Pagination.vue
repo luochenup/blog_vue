@@ -8,31 +8,28 @@ const pageArr = computed(() => genPageArr(page.value, props.totalPages))
 </script>
 
 <template>
-<nav class="pagination" :aria-label="`第${page}页，共${totalPages}页`">
-	<ZButton
-		:disabled="page <= 1"
-		icon="ph:arrow-fat-left-duotone"
-		aria-label="上一页"
-		@click="page--"
-	/>
-	<template v-for="i in pageArr" :key="i">
-		<button
-			v-if="Number.isFinite(i)"
-			class="pagination-button"
-			:class="{ active: i === page }"
-			:aria-label="`第${i}页`"
-			@click="page = i"
-			v-text="i"
-		/>
-		<!-- TODO: 点击后自主选择目标页面 -->
-		<span v-else class="pagination-ellipsis">…</span>
-	</template>
-	<ZButton
-		:disabled="page >= totalPages"
-		icon="ph:arrow-fat-right-duotone"
-		aria-label="下一页"
-		@click="page++"
-	/>
+<nav class="pagination" :aria-label="`文章分页，第${page}页，共${totalPages}页`">
+	<button type="button" class="pagination-arrow" :disabled="page <= 1" aria-label="上一页" @click="page--">
+		<Icon name="ph:arrow-left" aria-hidden="true" />
+	</button>
+	<div class="pagination-pages">
+		<template v-for="i in pageArr" :key="i">
+			<button
+				v-if="Number.isFinite(i)"
+				type="button"
+				class="pagination-button"
+				:class="{ active: i === page }"
+				:aria-label="`第${i}页`"
+				:aria-current="i === page ? 'page' : undefined"
+				@click="page = i"
+				v-text="i"
+			/>
+			<span v-else class="pagination-ellipsis" aria-hidden="true">…</span>
+		</template>
+	</div>
+	<button type="button" class="pagination-arrow" :disabled="page >= totalPages" aria-label="下一页" @click="page++">
+		<Icon name="ph:arrow-right" aria-hidden="true" />
+	</button>
 </nav>
 </template>
 
@@ -41,27 +38,67 @@ const pageArr = computed(() => genPageArr(page.value, props.totalPages))
 	display: flex;
 	align-items: center;
 	justify-content: space-between;
-	margin: 1rem 0;
+	gap: 0.5rem;
+	padding-top: 1.25rem;
 	font-family: var(--font-monospace);
+	font-size: 0.75rem;
 
-	.pagination-ellipsis {
-		opacity: 0.5;
-		user-select: none;
-	}
+	button {
+		min-width: 36px;
+		min-height: 40px;
+		transition: color 0.15s;
 
-	.pagination-button {
-		padding: 0.2em 0.5em;
-		border-radius: 0.5em;
-		transition: background-color 0.2s ease-in-out;
-		cursor: pointer;
+		&:hover:not(:disabled) { color: var(--c-primary); }
 
-		&:hover {
-			background-color: var(--c-border);
+		&:focus-visible {
+			outline: 2px solid var(--c-primary);
+			outline-offset: 3px;
 		}
 
-		&.active {
-			background-color: var(--c-border);
+		&:disabled {
+			opacity: 0.35;
+			cursor: not-allowed;
 		}
 	}
+}
+
+.pagination-pages {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 0.25rem;
+	min-width: 0;
+}
+
+.pagination-button {
+	border-bottom: 1px solid transparent;
+	color: var(--c-text-2);
+
+	&.active {
+		border-color: var(--c-primary);
+		color: var(--c-primary);
+	}
+}
+
+.pagination-arrow {
+	display: inline-flex;
+	flex-shrink: 0;
+	align-items: center;
+	justify-content: center;
+}
+
+.pagination-ellipsis { color: var(--c-text-3); }
+
+@media (max-width: 480px) {
+	.pagination {
+		gap: 0.25rem;
+
+		button {
+			min-width: 28px;
+			min-height: 44px;
+		}
+	}
+
+	.pagination-pages { gap: 0; }
 }
 </style>

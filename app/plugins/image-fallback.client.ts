@@ -20,8 +20,8 @@ export default defineNuxtPlugin((nuxtApp) => {
 		}
 
 		const alt = originals.get(img)?.alt
-		img.alt = alt ? `${alt}（图片摸鱼去了，404）` : '图片摸鱼去了，404'
-		img.title = '404：图片偷偷去宇宙摸鱼了 🛸'
+		img.alt = alt ? `${alt}（图片暂不可用）` : '图片暂不可用'
+		img.title = '原图暂不可用'
 		img.dataset.imageFallback = 'true'
 		// Responsive candidates otherwise take priority over the replacement src.
 		img.removeAttribute('srcset')

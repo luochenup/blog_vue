@@ -35,31 +35,32 @@ const miniSearch = new MiniSearch({
 
 // 处理重复ID问题：确保每个文档都有唯一的ID
 const processedData = computed(() => {
-	if (!data.value) return []
-	
+	if (!data.value)
+		return []
+
 	// 创建一个Map来跟踪已使用的ID
 	const idMap = new Map()
 	const uniqueData = []
-	
+
 	for (const item of data.value) {
 		let uniqueId = item.id
 		let counter = 1
-		
+
 		// 如果ID已存在，添加后缀使其唯一
 		while (idMap.has(uniqueId)) {
 			uniqueId = `${item.id}_${counter}`
 			counter++
 		}
-		
+
 		idMap.set(uniqueId, true)
 		uniqueData.push({
 			...item,
 			id: uniqueId,
 			// 保持原始路径用于路由跳转
-			originalPath: item.id
+			originalPath: item.id,
 		})
 	}
-	
+
 	return uniqueData
 })
 
@@ -103,7 +104,7 @@ function openActiveItem() {
 		/>
 	</Transition>
 	<Transition name="float-in">
-		<div v-if="isOpening" id="z-search">
+		<div v-if="isOpening" id="z-search" role="dialog" aria-modal="true" aria-label="站内搜索">
 			<form class="input" :class="{ searching: status === 'pending' }" @submit.prevent>
 				<Icon name="ph:magnifying-glass-bold" />
 
@@ -111,6 +112,7 @@ function openActiveItem() {
 					ref="searchInput"
 					v-model="word"
 					class="search-input"
+					aria-label="搜索文章"
 					placeholder="键入开始搜索"
 					@keydown.up.prevent
 					@keydown.down.prevent
@@ -175,10 +177,10 @@ function openActiveItem() {
 	overflow: hidden;
 	width: 95%;
 	max-width: $breakpoint-mobile;
-	border: 1px solid var(--c-primary);
-	border-radius: 1em;
-	box-shadow: 0 0.5em 1em var(--ld-shadow);
-	background-color: var(--ld-bg-card);
+	border: 1px solid var(--c-border-light);
+	border-top: 2px solid var(--c-text-1);
+	border-radius: 2px;
+	background-color: var(--c-bg-1);
 	transition: all var(--delay, 200);
 	z-index: 1000;
 }
@@ -187,7 +189,6 @@ function openActiveItem() {
 	position: fixed;
 	inset: 0;
 	background-color: #0003;
-	backdrop-filter: blur(0.2em);
 	transition: backdrop-filter 1s;
 	transition: opacity var(--delay, 200);
 	z-index: 100;
@@ -202,7 +203,7 @@ function openActiveItem() {
 	display: flex;
 	align-items: center;
 	position: relative;
-	padding: 0 0.5em;
+	padding: 0 1rem;
 
 	&::before {
 		content: "";
@@ -211,7 +212,7 @@ function openActiveItem() {
 		width: 100%;
 		height: 100%;
 		border-right: 1px solid var(--c-primary);
-		background: linear-gradient(to right, transparent 50%, var(--c-primary-soft)) no-repeat;
+		background-color: var(--c-bg-2);
 		z-index: -1;
 	}
 
@@ -261,8 +262,8 @@ function openActiveItem() {
 }
 
 .tip {
-	max-height: 1rem;
-	margin: 0 1em 0.5rem;
+	min-height: 1rem;
+	margin: 1rem;
 	font-size: 0.8em;
 	text-align: center;
 	color: var(--c-text-3);

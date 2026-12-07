@@ -19,28 +19,19 @@ const icon = computed(() => props.icon || 'ph:chat-centered-text-duotone')
 
 <style lang="scss" scoped>
 .quote {
-	font-size: 1.2rem;
-	line-height: 1.5;
-	color: var(--c-text-2);
-
-	:deep(p) {
-		margin: 0;
-	}
+	margin: 2rem 0;
+	padding: 1rem 0 1rem 1.25rem;
+	border-left: 2px solid var(--c-primary);
+	font-family: var(--font-serif);
+	font-size: 1.125rem;
+	line-height: 1.9;
+	color: var(--c-text-1);
+	:deep(p) { margin: 0; }
 }
 
 .icon-line {
-	position: relative;
-	opacity: 0.5;
-	min-height: 0.5em;
-	margin-bottom: -0.5em;
-	mask-image: linear-gradient(#FFF, transparent);
-	font-size: 4rem;
-	transition: all 0.2s;
-	z-index: -1;
-
-	:hover > & {
-		opacity: 1;
-		transform: translateY(-0.5rem);
-	}
+	margin-bottom: 0.75rem;
+	font-size: 1rem;
+	color: var(--c-text-3);
 }
 </style>

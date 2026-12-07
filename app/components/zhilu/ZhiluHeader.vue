@@ -4,15 +4,6 @@ const appConfig = useAppConfig()
 
 <template>
 <ZRawLink class="zhilu-header">
-	<div v-if="appConfig.header.emojiTail" class="emoji-tail">
-		<span
-			v-for="(emoji, emojiIndex) in appConfig.header.emojiTail"
-			:key="emojiIndex"
-			class="splitted-char"
-			:style="{ '--delay': `${emojiIndex * .6 - 3}s` }"
-			v-text="emoji"
-		/>
-	</div>
 	<NuxtImg
 		:src="appConfig.header.logo"
 		class="zhilu-logo"
@@ -21,13 +12,7 @@ const appConfig = useAppConfig()
 	/>
 	<div v-if="appConfig.header.showTitle" class="zhilu-text">
 		<div class="header-title">
-			<span
-				v-for="(char, charIndex) in appConfig.title"
-				:key="charIndex"
-				class="splitted-char"
-				:style="{ '--delay': `${(charIndex + 1) * .1}s` }"
-				v-text="char"
-			/>
+			{{ appConfig.title }}
 		</div>
 		<div class="header-subtitle">
 			{{ appConfig.header.subtitle }}
@@ -40,104 +25,45 @@ const appConfig = useAppConfig()
 .zhilu-header {
 	display: flex;
 	align-items: center;
-	gap: 0.5em;
-	position: relative;
-	margin: clamp(1rem, 2rem, 5vh) 1rem min(1rem, 5vh);
+	gap: 0.8rem;
+	margin: 2.5rem 1.5rem 1.75rem;
 	line-height: 1.4;
 	color: var(--c-text);
-	user-select: none;
 }
 
 .zhilu-logo {
-	height: 3em;
+	flex-shrink: 0;
+	width: 2.5rem;
+	height: 2.5rem;
+	object-fit: cover;
 
-	&.circle {
-		width: 3em;
-		border-radius: 2em;
-		box-shadow: 2px 4px 1rem var(--ld-shadow);
-	}
+	&.circle { border-radius: 50%; }
 }
 
-@font-face {
-	font-family: AlimamaFangYuanTi;
-	src: url("/fonts/AlimamaFangYuanTi.woff2");
-}
+.zhilu-text { min-width: 0; }
 
 .header-title {
-	font-family: AlimamaFangYuanTi, "Noto Sans SC", sans-serif;
-	font-size: 1.5em;
-	font-synthesis: none;
-	font-variation-settings: "wght" 600, "BEVL" 100;
-
-	> .splitted-char {
-		animation: 3.14s infinite alternate vf-weight, 2.72s infinite alternate vf-bevel;
-		animation-delay: var(--delay);
-		animation-play-state: paused;
-	}
+	font-family: var(--font-serif);
+	font-size: 1.375rem;
+	font-weight: 600;
+	letter-spacing: 0.02em;
 }
 
 .header-subtitle {
-	opacity: 0.5;
-	font-size: 0.8em;
+	margin-top: 0.4rem;
+	font-size: 0.6875rem;
+	line-height: 1.7;
+	color: var(--c-text-2);
 }
 
-@keyframes vf-weight {
-	0% { font-weight: 600; }
-	38.2% { font-weight: 300; }
-	100% { font-weight: 900; }
-}
+@media (max-width: 768px) {
+	.zhilu-header { margin: 1.25rem 1.25rem 0; }
 
-@keyframes vf-bevel {
-	from { font-variation-settings: "BEVL" 100; }
-	to { font-variation-settings: "BEVL" 1; }
-}
-
-.emoji-tail {
-	display: grid;
-	grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
-	align-content: center;
-	justify-items: center;
-	position: absolute;
-	opacity: 0.2;
-	inset: 0;
-	font-size: 4rem;
-	transition: opacity 1s;
-	filter: blur(2px);
-	pointer-events: none;
-	z-index: -2;
-
-	> .splitted-char {
-		animation: 5s infinite alternate emoji-floating;
-		animation-delay: var(--delay);
-		animation-play-state: paused;
-		transition: transform 0.3s ease;
+	.zhilu-logo {
+		width: 2rem;
+		height: 2rem;
 	}
-}
-
-.zhilu-header:hover {
-	.emoji-tail {
-		opacity: 0.5;
-	}
-
-	.splitted-char {
-		animation-play-state: running;
-	}
-}
-
-@keyframes emoji-floating {
-	0% {
-		transform: translate(0, 0) scale(1);
-		filter: blur(2px);
-	}
-	
-	50% {
-		transform: translate(-8px, -3px) scale(1.1);
-		filter: blur(3px);
-	}
-
-	100% {
-		transform: translate(-3px, -8px) scale(0.95);
-		filter: blur(1px);
-	}
+	.header-title { font-size: 1.125rem; }
+	.header-subtitle { display: none; }
 }
 </style>

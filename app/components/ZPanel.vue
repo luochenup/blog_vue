@@ -37,9 +37,9 @@ useEventListener('keydown', (event) => {
 	overflow: hidden;
 	right: min(2rem, 5%);
 	bottom: min(2rem, 5%);
-	border-radius: 0.5rem;
-	background-color: var(--c-bg-a50);
-	backdrop-filter: blur(0.5rem);
+	border: 1px solid var(--c-border-light);
+	border-radius: 2px;
+	background-color: var(--c-bg-1);
 	font-size: 1.4rem;
 	z-index: 100;
 
@@ -52,7 +52,7 @@ useEventListener('keydown', (event) => {
 	}
 
 	&.has-active {
-		box-shadow: 0 0 0.5rem var(--ld-shadow);
+		border-color: var(--c-primary);
 	}
 }
 

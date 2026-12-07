@@ -179,196 +179,113 @@ async function refreshData() {
 </script>
 
 <template>
-<div class="moments-page">
-	<header class="journal-header">
-		<p class="journal-eyebrow">
-			<span class="journal-mark" aria-hidden="true" />
-			{{ appConfig.author.name }} <span class="eyebrow-divider" aria-hidden="true">/</span> 生活手记
-		</p>
-		<div class="journal-heading">
-			<div>
-				<h1>说说<span class="title-period">。</span></h1>
-				<p class="journal-intro">
-					工作之外，生活之中。
-				</p>
+<div class="page-view">
+	<div class="mobile-only">
+		<ZhiluHeader to="/" />
+	</div>
+	<div class="editorial-page moments-page">
+		<EditorialHeader label="生活手记" title="说说" description="工作之外，生活之中。">
+			<template #meta>
+				一些近况，几段随想，还有路上的见闻。
+			</template>
+		</EditorialHeader>
+
+		<section class="journal-entries" aria-label="生活记录" :aria-busy="pending || loadingMore">
+			<div class="section-heading">
+				<h2>近况与片刻</h2>
+				<span>按时间，慢慢翻阅</span>
 			</div>
-			<p class="journal-note">
-				一些近况，几段随想，<br>还有路上的见闻。
+			<p v-if="pending && momentsData.length" class="update-status" role="status">
+				正在更新记录…
 			</p>
-		</div>
-		<div class="journal-rule" aria-hidden="true">
-			<span />
-		</div>
-	</header>
 
-	<section class="journal-entries" aria-label="生活记录" :aria-busy="pending || loadingMore">
-		<div class="section-heading">
-			<h2>近况与片刻</h2>
-			<span>按时间，慢慢翻阅</span>
-		</div>
-		<p v-if="pending && momentsData.length" class="update-status" role="status">
-			正在更新记录…
-		</p>
+			<div v-if="pending && !momentsData.length" class="journal-state" role="status">
+				<p>正在翻开这些日常…</p>
+			</div>
+			<div v-else-if="error" class="journal-state" role="alert">
+				<p>暂时没能载入这些记录。</p>
+				<button type="button" class="journal-button" @click="refreshData">
+					再试一次 <Icon name="ph:arrow-clockwise" />
+				</button>
+			</div>
+			<div v-else-if="!momentsData.length" class="journal-state">
+				<p>这里还没有留下记录。</p>
+			</div>
 
-		<div v-if="pending && !momentsData.length" class="journal-state" role="status">
-			<p>正在翻开这些日常…</p>
-		</div>
-		<div v-else-if="error" class="journal-state" role="alert">
-			<p>暂时没能载入这些记录。</p>
-			<button type="button" class="journal-button" @click="refreshData">
-				再试一次 <Icon name="ph:arrow-clockwise" />
-			</button>
-		</div>
-		<div v-else-if="!momentsData.length" class="journal-state">
-			<p>这里还没有留下记录。</p>
-		</div>
-
-		<div v-else class="moments-timeline">
-			<div v-for="[dateKey, dateMoments] in dateGroups" :key="dateKey" class="date-group">
-				<h3 class="date-heading">
-					<time :datetime="dateMoments[0]!.date" :aria-label="dateKey">
-						<span class="date-day">{{ dateStamp(dateMoments[0]!.date).day }}</span>
-						<span class="date-month">{{ dateStamp(dateMoments[0]!.date).month }}</span>
-					</time>
-				</h3>
-				<div class="moments-list">
-					<article v-for="moment in dateMoments" :key="moment.id" class="moment-item" :aria-label="`${formatFullDate(moment.date)}的说说`">
-						<header class="moment-header">
-							<NuxtImg :src="appConfig.author.avatar" alt="" width="28" height="28" densities="1x 2x" loading="lazy" decoding="async" class="moment-avatar" />
-							<span class="moment-author">{{ appConfig.author.name }}</span>
-							<time v-if="formatTime(moment.date)" :datetime="moment.date" class="moment-time">{{ formatTime(moment.date) }}</time>
-						</header>
-						<p v-if="moment.content" class="moment-text">
-							{{ moment.content }}
-						</p>
-						<figure v-if="moment.image" class="moment-image">
-							<NuxtImg :src="moment.image" :alt="moment.title" loading="lazy" decoding="async" sizes="100vw sm:600px" class="moment-pic" />
-						</figure>
-						<div v-if="moment.video?.length" class="moment-videos">
-							<video v-for="video in moment.video" :key="video" :src="video" :aria-label="moment.title" controls preload="none" playsinline>
-								您的浏览器不支持视频播放。
-							</video>
-						</div>
-						<div v-if="moment.tags?.length" class="moment-tags" aria-label="标签">
-							<span v-for="tag in moment.tags" :key="tag"><span class="tag-hash">#</span>{{ tag }}</span>
-						</div>
-						<footer class="moment-footer">
-							<span v-if="moment.location" class="moment-location"><Icon name="ph:map-pin" aria-hidden="true" />{{ moment.location }}</span>
-							<button
-								type="button"
-								class="comments-toggle"
-								:class="{ active: openComments === moment.id }"
-								:aria-expanded="openComments === moment.id"
-								:aria-controls="`${commentContainerId(moment)}-panel`"
-								@click="toggleComments(moment)"
-							>
-								<Icon name="ph:chat-circle" aria-hidden="true" />{{ openComments === moment.id ? '收起评论' : '聊两句' }}
-							</button>
-						</footer>
-						<section v-if="openComments === moment.id" :id="`${commentContainerId(moment)}-panel`" class="comments-panel" aria-label="评论">
-							<div :id="commentContainerId(moment)" class="twikoo-container" aria-live="polite">
-								<p v-if="!commentError">
-									评论加载中…
-								</p>
+			<div v-else class="moments-timeline">
+				<div v-for="[dateKey, dateMoments] in dateGroups" :key="dateKey" class="date-group">
+					<h3 class="date-heading">
+						<time :datetime="dateMoments[0]!.date" :aria-label="dateKey">
+							<span class="date-day">{{ dateStamp(dateMoments[0]!.date).day }}</span>
+							<span class="date-month">{{ dateStamp(dateMoments[0]!.date).month }}</span>
+						</time>
+					</h3>
+					<div class="moments-list">
+						<article v-for="moment in dateMoments" :key="moment.id" class="moment-item" :aria-label="`${formatFullDate(moment.date)}的说说`">
+							<header class="moment-header">
+								<NuxtImg :src="appConfig.author.avatar" alt="" width="28" height="28" densities="1x 2x" loading="lazy" decoding="async" class="moment-avatar" />
+								<span class="moment-author">{{ appConfig.author.name }}</span>
+								<time v-if="formatTime(moment.date)" :datetime="moment.date" class="moment-time">{{ formatTime(moment.date) }}</time>
+							</header>
+							<p v-if="moment.content" class="moment-text">
+								{{ moment.content }}
+							</p>
+							<figure v-if="moment.image" class="moment-image">
+								<NuxtImg :src="moment.image" :alt="moment.title" loading="lazy" decoding="async" sizes="100vw sm:600px" class="moment-pic" />
+							</figure>
+							<div v-if="moment.video?.length" class="moment-videos">
+								<video v-for="video in moment.video" :key="video" :src="video" :aria-label="moment.title" controls preload="none" playsinline>
+									您的浏览器不支持视频播放。
+								</video>
 							</div>
-							<button v-if="commentError" type="button" class="journal-button" @click="initTwikoo(moment)">
-								评论暂时没能载入，点此重试
-							</button>
-						</section>
-					</article>
+							<div v-if="moment.tags?.length" class="moment-tags" aria-label="标签">
+								<span v-for="tag in moment.tags" :key="tag"><span class="tag-hash">#</span>{{ tag }}</span>
+							</div>
+							<footer class="moment-footer">
+								<span v-if="moment.location" class="moment-location"><Icon name="ph:map-pin" aria-hidden="true" />{{ moment.location }}</span>
+								<button
+									type="button"
+									class="comments-toggle"
+									:class="{ active: openComments === moment.id }"
+									:aria-expanded="openComments === moment.id"
+									:aria-controls="`${commentContainerId(moment)}-panel`"
+									@click="toggleComments(moment)"
+								>
+									<Icon name="ph:chat-circle" aria-hidden="true" />{{ openComments === moment.id ? '收起评论' : '聊两句' }}
+								</button>
+							</footer>
+							<section v-if="openComments === moment.id" :id="`${commentContainerId(moment)}-panel`" class="comments-panel" aria-label="评论">
+								<div :id="commentContainerId(moment)" class="twikoo-container" aria-live="polite">
+									<p v-if="!commentError">
+										评论加载中…
+									</p>
+								</div>
+								<button v-if="commentError" type="button" class="journal-button" @click="initTwikoo(moment)">
+									评论暂时没能载入，点此重试
+								</button>
+							</section>
+						</article>
+					</div>
 				</div>
 			</div>
-		</div>
-		<div v-if="moments.hasMore && !error" class="moments-more">
-			<p v-if="loadMoreError" role="status">
-				刚才没加载出来，再试一次吧。
+			<div v-if="moments.hasMore && !error" class="moments-more">
+				<p v-if="loadMoreError" role="status">
+					刚才没加载出来，再试一次吧。
+				</p>
+				<button type="button" class="journal-button" :disabled="loadingMore" @click="loadMore">
+					{{ loadingMore ? '正在翻阅…' : '更早的说说' }} <Icon name="ph:arrow-down" aria-hidden="true" />
+				</button>
+			</div>
+			<p v-else-if="momentsData.length && !error" class="journal-end" role="status">
+				已经翻到最早的记录。
 			</p>
-			<button type="button" class="journal-button" :disabled="loadingMore" @click="loadMore">
-				{{ loadingMore ? '正在翻阅…' : '更早的说说' }} <Icon name="ph:arrow-down" aria-hidden="true" />
-			</button>
-		</div>
-		<p v-else-if="momentsData.length && !error" class="journal-end" role="status">
-			已经翻到最早的记录。
-		</p>
-	</section>
+		</section>
+	</div>
 </div>
 </template>
 
 <style lang="scss" scoped>
-.moments-page {
-	width: 100%;
-	max-width: 840px;
-	margin: 2.75rem auto 1.5rem;
-	padding: 0 1.5rem;
-}
-
-.journal-header {
-	margin-bottom: 2.5rem;
-}
-
-.journal-eyebrow {
-	display: flex;
-	align-items: center;
-	gap: 0.75rem;
-	font-size: 0.75rem;
-	letter-spacing: 0.04em;
-	color: var(--c-text-2);
-}
-
-.journal-mark {
-	width: 1.25rem;
-	height: 2px;
-	background: var(--c-primary);
-}
-
-.eyebrow-divider { color: var(--c-border-light); }
-
-.journal-heading {
-	display: flex;
-	align-items: flex-end;
-	justify-content: space-between;
-	gap: 2rem;
-	padding: 2.25rem 0 2rem;
-
-	h1 {
-		font-family: var(--font-serif);
-		font-size: clamp(2.5rem, 4vw, 3.5rem);
-		font-weight: 600;
-		letter-spacing: 0.06em;
-		line-height: 1.3;
-		color: var(--c-text);
-	}
-}
-
-.title-period { color: var(--c-primary); }
-
-.journal-intro {
-	margin-top: 0.9rem;
-	font-family: var(--font-serif);
-	font-size: 1rem;
-	letter-spacing: 0.08em;
-	color: var(--c-text-2);
-}
-
-.journal-note {
-	padding-bottom: 0.15rem;
-	font-size: 0.8125rem;
-	line-height: 1.9;
-	text-align: right;
-	color: var(--c-text-2);
-}
-
-.journal-rule {
-	height: 1px;
-	background: var(--c-border-light);
-
-	span {
-		display: block;
-		width: 2.5rem;
-		height: 2px;
-		background: var(--c-primary);
-	}
-}
+.journal-entries { padding-top: 1.25rem; }
 
 .section-heading {
 	display: flex;
@@ -444,10 +361,8 @@ async function refreshData() {
 .moment-item {
 	overflow-wrap: anywhere;
 	min-width: 0;
-	padding: 1.5rem 1.75rem 0.75rem;
-	border: 1px solid var(--c-border);
-	border-radius: 12px;
-	background: var(--c-bg);
+	padding: 1.5rem 0 0.75rem;
+	border-top: 1px solid var(--c-border-light);
 }
 
 .moment-header {
@@ -490,7 +405,6 @@ async function refreshData() {
 		width: auto;
 		max-width: 100%;
 		max-height: 540px;
-		border-radius: 6px;
 		background: var(--c-bg-2);
 		object-fit: contain;
 	}
@@ -604,7 +518,6 @@ async function refreshData() {
 	min-height: 44px;
 	padding: 0.65rem 1.25rem;
 	border: 1px solid var(--c-border-light);
-	border-radius: 6px;
 	font-size: 0.8125rem;
 	transition: border-color 0.15s, color 0.15s;
 
@@ -630,29 +543,6 @@ button:focus-visible {
 }
 
 @media (max-width: 640px) {
-	.moments-page {
-		margin-top: 1.75rem;
-		padding: 0;
-	}
-
-	.journal-header { margin-bottom: 2rem; }
-
-	.journal-heading {
-		align-items: flex-start;
-		gap: 1.25rem;
-		padding: 1.75rem 0;
-	}
-
-	.journal-intro {
-		font-size: 0.875rem;
-		letter-spacing: 0.04em;
-	}
-
-	.journal-note {
-		padding-top: 0.5rem;
-		font-size: 0.6875rem;
-	}
-
 	.date-group {
 		grid-template-columns: minmax(0, 1fr);
 		gap: 0.75rem;
@@ -673,17 +563,12 @@ button:focus-visible {
 
 	.date-day { font-size: 1.75rem; }
 
-	.moment-item { padding: 1.25rem 1.25rem 0.5rem; }
+	.moment-item { padding: 1.25rem 0 0.5rem; }
 
 	.moment-header { margin-bottom: 1rem; }
 
 	.moment-text { font-size: 0.9375rem; }
 
 	.moments-more, .journal-end { margin-left: 0; }
-}
-
-@media (max-width: 360px) {
-	.journal-heading { flex-direction: column; }
-	.journal-note { text-align: left; }
 }
 </style>

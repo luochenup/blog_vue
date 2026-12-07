@@ -10,6 +10,7 @@ const colorMode = useColorMode()
 		:key="themeName"
 		v-tip="themeData.tip"
 		:aria-label="themeData.tip"
+		:aria-pressed="colorMode.preference === themeName"
 		:class="{ active: colorMode.preference === themeName }"
 		@click="colorMode.preference = themeName"
 	>
@@ -22,28 +23,22 @@ const colorMode = useColorMode()
 .theme-toggle {
 	display: flex;
 	justify-content: center;
-	gap: 3px;
 	width: fit-content;
 	margin: 0 auto;
-	padding: 2px;
-	border: 1px solid var(--c-border);
-	border-radius: 1rem;
-	background-color: var(--c-bg-2);
+	border-top: 1px solid var(--c-border);
+	border-bottom: 1px solid var(--c-border);
 
 	> button {
-		padding: 4px 1rem;
-		border-radius: 1rem;
-		transition: all 0.1s;
+		min-width: 44px;
+		min-height: 36px;
+		padding: 0.4rem 0.75rem;
+		color: var(--c-text-3);
+		transition: color 0.2s;
 
-		&:hover {
-			background-color: var(--c-bg-soft);
-			color: var(--c-text-1);
-		}
+		&:hover { color: var(--c-text-1); }
 
 		&.active {
-			box-shadow: 0.1em 0.2em 0.5rem var(--ld-shadow);
-			background-color: var(--ld-bg-card);
-			color: var(--c-text-1);
+			color: var(--c-primary);
 			cursor: auto;
 		}
 	}

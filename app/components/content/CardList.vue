@@ -18,14 +18,13 @@
 
 	>ol, >ul {
 		display: grid;
-		grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+		grid-template-columns: repeat(auto-fill, minmax(min(240px, 100%), 1fr));
 		gap: 0.5em;
 
 		>li {
 			padding: 0.5em 0.8em;
-			border-radius: 0.5em;
-			box-shadow: 0 2px 4px var(--ld-shadow);
-			background-color: var(--ld-bg-card);
+			border-top: 1px solid var(--c-border-light);
+			background-color: transparent;
 		}
 	}
 }
