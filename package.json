@@ -11,8 +11,8 @@
   "scripts": {
     "prepare": "nuxt prepare",
     "postinstall": "pnpm exec patch-package",
-    "dev": "nuxt dev --no-qr",
-    "dev:host": "nuxt dev --host",
+    "dev": "pnpm exec nuxt dev --no-qr",
+    "dev:host": "pnpm exec nuxt dev --host",
     "build": "pnpm data:refresh && cross-env NODE_OPTIONS='--no-deprecation' nuxt build",
     "build:vercel": "cross-env NITRO_PRESET=vercel NUXT_PUBLIC_DAILY_DATA_MODE=api pnpm build",
     "deploy": "bash deploy.sh",
