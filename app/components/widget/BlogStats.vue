@@ -3,8 +3,7 @@ import { toZonedTime } from 'date-fns-tz'
 
 const appConfig = useAppConfig()
 const runtimeConfig = useRuntimeConfig()
-// 将服务器时区转换为博客指定时区
-const buildTime = toZonedTime(runtimeConfig.public.buildTime, appConfig.timezone)
+const buildTime = runtimeConfig.public.buildTime
 const { data: contentStats, error: statsError } = useBlogContentStats()
 
 const totalWords = computed(() => {
@@ -29,7 +28,7 @@ const blogStats = computed(() => [{
 }, {
 	label: '上次更新',
 	value: timeElapse(buildTime),
-	tip: `构建于${getLocaleDatetime(buildTime)}`,
+	tip: `构建于${getLocaleDatetime(toZonedTime(buildTime, appConfig.timezone))}`,
 }, {
 	label: '总字数',
 	value: totalWords.value,

@@ -45,12 +45,7 @@ const shikiStore = useShikiStore()
 const rawHtml = ref(escapeHtml(props.code))
 
 onMounted(async () => {
-	const shiki = await shikiStore.load()
-	await shikiStore.loadLang(props.language)
-	rawHtml.value = shiki.codeToHtml(
-		props.code.trimEnd(),
-		shikiStore.getOptions(props.language),
-	)
+	rawHtml.value = await shikiStore.highlight(props.code.trimEnd(), props.language)
 })
 </script>
 

@@ -41,13 +41,17 @@ function onInput(event: InputEvent) {
 }
 
 onMounted(async () => {
-	const shiki = await shikiStore.load()
-
-	await shikiStore.loadLang(language.value)
-	createPlainShiki(shiki).mount(
-		codeInput.value!,
-		shikiStore.getOptions(language.value) as MountPlainShikiOptions,
-	)
+	try {
+		const shiki = await shikiStore.load()
+		await shikiStore.loadLang(language.value)
+		createPlainShiki(shiki).mount(
+			codeInput.value!,
+			shikiStore.getOptions(language.value) as MountPlainShikiOptions,
+		)
+	}
+	catch {
+		// Keep the original editable text and copy button usable if highlighting fails.
+	}
 })
 </script>
 

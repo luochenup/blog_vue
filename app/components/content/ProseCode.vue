@@ -10,11 +10,10 @@ const rawHtml = ref(escapeHtml(props.code))
 onMounted(async () => {
 	if (!props.language)
 		return
-	const shiki = await shikiStore.load()
-	await shikiStore.loadLang(props.language)
-	rawHtml.value = shiki.codeToHtml(
+	rawHtml.value = await shikiStore.highlight(
 		props.code,
-		shikiStore.getOptions(props.language, ['ignoreColorizedBrackets']),
+		props.language,
+		['ignoreColorizedBrackets'],
 	)
 })
 </script>
