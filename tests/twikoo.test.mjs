@@ -152,11 +152,25 @@ test('a rejected initialization does not poison subsequent retries', async () =>
 	assert.equal(calls, 2)
 })
 
+test('a missing current container rejects instead of leaving comments loading forever', async () => {
+	const loader = createLoader()
+	let calls = 0
+	loader.window.twikoo = { version, init() {
+		calls++
+	} }
+	const client = await loader.load()
+	await assert.rejects(client.init({ el: '#missing' }), /评论容器/)
+	loader.elements.set('#available', { isConnected: true })
+	await client.init({ el: '#available' })
+	assert.equal(calls, 1)
+})
+
 function createNode(type, text = '') {
 	return {
 		type,
 		text,
 		props: {},
+		get id() { return this.props.id },
 		children: [],
 		parent: null,
 		get isConnected() {
@@ -274,6 +288,21 @@ test('load failures show a working retry and rapid clicks share one initializati
 	await flush()
 	assert.equal(initializations, 1)
 	assert.equal(component.find('button'), undefined)
+	component.app.unmount()
+})
+
+test('comments initialize the actual DOM container when hydration retains a different server id', async () => {
+	const pending = deferred()
+	const calls = []
+	const component = mountComments(() => pending.promise)
+	const element = component.find('div')
+	const retainedServerId = `${element.id}-server`
+	element.props.id = retainedServerId
+	component.observers[0].intersect()
+	pending.resolve({ init: options => calls.push(options) })
+	await flush()
+	assert.equal(calls.length, 1)
+	assert.equal(calls[0].el, `#${retainedServerId}`)
 	component.app.unmount()
 })
 

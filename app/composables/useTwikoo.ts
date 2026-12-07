@@ -22,7 +22,11 @@ function guardClient(client: TwikooClient): TwikooClient {
 			const request = ++latestInitialization
 			const element = document.querySelector(options.el)
 			const task = initialization.catch(() => {}).then(async () => {
-				if (request !== latestInitialization || !element?.isConnected || document.querySelector(options.el) !== element)
+				if (request !== latestInitialization)
+					return
+				if (!element)
+					throw new Error('评论容器不存在，请重试')
+				if (!element.isConnected || document.querySelector(options.el) !== element)
 					return
 				await client.init({ lang: 'zh-CN', ...options })
 			})

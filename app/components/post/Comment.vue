@@ -16,14 +16,14 @@ async function initComments() {
 		return
 	const request = generation.value
 	const commentPath = route.path
-	const selector = `#${containerId.value}`
 	failed.value = false
 	initializing.value = true
 	try {
 		const twikoo = await load()
 		if (!mounted || request !== generation.value || !element.isConnected)
 			return
-		await twikoo.init({ envId, el: selector, path: commentPath })
+		// Hydration may retain the server id across async content boundaries.
+		await twikoo.init({ envId, el: `#${element.id}`, path: commentPath })
 	}
 	catch {
 		if (mounted && request === generation.value && element.isConnected)
