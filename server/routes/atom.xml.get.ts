@@ -85,11 +85,12 @@ export default defineEventHandler(async (event) => {
 			'?xml-stylesheet': { $type: 'text/xsl', $href: '/assets/atom.xsl' },
 			feed,
 		})
-	} catch (error) {
+	}
+	catch (error) {
 		throw createError({
 			statusCode: 500,
 			statusMessage: 'Internal Server Error',
-			message: error instanceof Error ? error.message : 'Unknown error occurred'
+			message: error instanceof Error ? error.message : 'Unknown error occurred',
 		})
 	}
 })
