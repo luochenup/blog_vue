@@ -7,7 +7,7 @@ const layoutStore = useLayoutStore()
 useHead({
   title: '我说 - ' + appConfig.title,
   meta: [
-    { name: 'description', content: '关于我的一些介绍和想法' },
+    { name: 'description', content: blogConfig.about.profile.join('') },
   ],
 })
 
@@ -40,11 +40,13 @@ const aboutConfig = blogConfig.about
             <h2 class="profile-name">{{ blogConfig.author.name }}</h2>
             <div class="profile-tags">
               <span class="tag small">OceanBase</span>
-              <span class="tag small">Java后端</span>
-              <span class="tag small">技术分享</span>
-              <span class="tag small">生活记录</span>
+              <span class="tag small">Java 后端</span>
+              <span class="tag small">工程实践</span>
+              <span class="tag small">生活随笔</span>
             </div>
-            <p class="profile-bio">我是 落尘up，一名专注于 OceanBase 技术支持与工程实践 的工程师，也会写一些 Java 后端代码。<br>平时热衷于探索和折腾各种新技术，既喜欢整理总结经验，也偶尔记录一些轻松的日常与随想。</p>
+            <div class="profile-bio">
+              <p v-for="paragraph in aboutConfig.profile" :key="paragraph">{{ paragraph }}</p>
+            </div>
           </div>
         </div>
       </div>
@@ -229,6 +231,7 @@ const aboutConfig = blogConfig.about
 
 .profile-info {
   flex: 1;
+  min-width: 0;
   
   @media (max-width: 768px) {
     width: 100%;
@@ -258,12 +261,20 @@ const aboutConfig = blogConfig.about
 .profile-bio {
   font-size: 0.95rem;
   color: var(--c-text-2);
-  line-height: 1.5;
+  line-height: 1.85;
   margin: 0;
+
+  p {
+    margin: 0;
+  }
+
+  p + p {
+    margin-top: 0.75rem;
+  }
   
   @media (max-width: 768px) {
     font-size: 0.9rem;
-    line-height: 1.6;
+    line-height: 1.8;
     text-align: left;
     word-break: break-word;
     hyphens: auto;
