@@ -3,45 +3,59 @@ const { data: featuredArticles } = await useFeaturedArticles(5, 1)
 const articles = computed(() => featuredArticles.value || [])
 const currentIndex = ref(0)
 const currentArticle = computed(() => articles.value[currentIndex.value])
-const isAutoPlay = ref(false)
-const isHovered = ref(false)
-const carouselRoot = useTemplateRef<HTMLElement>('carousel-root')
-let autoPlayInterval: ReturnType<typeof setInterval> | undefined
+const isAutoPlay = ref(true)
+const isContentHovered = ref(false)
+const isContentFocused = ref(false)
+const isMounted = ref(false)
+const visibility = useDocumentVisibility()
+const reducedMotion = usePreferredReducedMotion()
+const canAutoPlay = computed(() => isMounted.value && isAutoPlay.value
+	&& articles.value.length > 1 && visibility.value === 'visible'
+	&& !isContentHovered.value && !isContentFocused.value)
+let autoPlayTimeout: ReturnType<typeof setTimeout> | undefined
+
+function restartAutoPlay() {
+	clearTimeout(autoPlayTimeout)
+	if (canAutoPlay.value)
+		autoPlayTimeout = setTimeout(() => changeSlide(1), 4000)
+}
 
 function changeSlide(direction: number) {
 	if (!articles.value.length)
 		return
 	currentIndex.value = (currentIndex.value + direction + articles.value.length) % articles.value.length
+	restartAutoPlay()
 }
 
-watch(() => articles.value.length, (length) => {
+watch([canAutoPlay, () => articles.value.length], ([, length]) => {
 	if (currentIndex.value >= length)
 		currentIndex.value = 0
+	restartAutoPlay()
+})
+
+watch(reducedMotion, (preference) => {
+	if (preference === 'reduce')
+		isAutoPlay.value = false
 })
 
 onMounted(() => {
-	autoPlayInterval = setInterval(() => {
-		if (isAutoPlay.value && !isHovered.value && document.visibilityState === 'visible'
-			&& !carouselRoot.value?.contains(document.activeElement)) {
-			changeSlide(1)
-		}
-	}, 6000)
+	if (reducedMotion.value === 'reduce')
+		isAutoPlay.value = false
+	isMounted.value = true
 })
-onUnmounted(() => clearInterval(autoPlayInterval))
+onBeforeUnmount(() => clearTimeout(autoPlayTimeout))
 </script>
 
 <template>
 <section
-	ref="carousel-root"
 	class="featured-carousel"
 	aria-label="精选文章"
-	@mouseenter="isHovered = true"
-	@mouseleave="isHovered = false"
+	aria-roledescription="轮播"
 >
 	<header class="featured-header">
 		<h2>精选文章</h2>
 		<div v-if="articles.length > 1" class="carousel-controls">
-			<button type="button" :aria-label="isAutoPlay ? '暂停自动切换' : '开启自动切换'" :aria-pressed="isAutoPlay" @click="isAutoPlay = !isAutoPlay">
+			<button type="button" :aria-label="isAutoPlay ? '暂停自动切换' : '开启自动切换'" :title="isAutoPlay ? '暂停自动切换' : '开启自动切换'" :aria-pressed="isAutoPlay" @click="isAutoPlay = !isAutoPlay">
 				<Icon :name="isAutoPlay ? 'ph:pause' : 'ph:play'" aria-hidden="true" />
 			</button>
 			<button type="button" aria-label="上一篇精选文章" @click="changeSlide(-1)">
@@ -53,24 +67,35 @@ onUnmounted(() => clearInterval(autoPlayInterval))
 			</button>
 		</div>
 	</header>
-	<div :aria-live="isAutoPlay ? 'off' : 'polite'" aria-atomic="true">
-		<ZRawLink v-if="currentArticle" :key="currentArticle.path" :to="currentArticle.path" class="featured-link">
-			<div class="featured-content">
-				<div class="featured-meta">
-					<span v-if="currentArticle.categories?.[0]">{{ currentArticle.categories[0] }}</span>
-					<time v-if="currentArticle.date" :datetime="getIsoDatetime(currentArticle.date)">{{ getPostDate(currentArticle.date) }}</time>
+	<div
+		class="featured-stage"
+		:aria-live="isAutoPlay ? 'off' : 'polite'"
+		aria-atomic="true"
+		@pointerenter="isContentHovered = $event.pointerType !== 'touch'"
+		@pointerleave="isContentHovered = false"
+		@pointercancel="isContentHovered = false"
+		@focusin="isContentFocused = true"
+		@focusout="isContentFocused = false"
+	>
+		<Transition name="featured-slide">
+			<ZRawLink v-if="currentArticle" :key="currentArticle.path" :to="currentArticle.path" class="featured-link">
+				<div class="featured-content">
+					<div class="featured-meta">
+						<span v-if="currentArticle.categories?.[0]">{{ currentArticle.categories[0] }}</span>
+						<time v-if="currentArticle.date" :datetime="getIsoDatetime(currentArticle.date)">{{ getPostDate(currentArticle.date) }}</time>
+					</div>
+					<h3>{{ currentArticle.title }}</h3>
+					<p v-if="currentArticle.description" class="featured-description">
+						{{ currentArticle.description }}
+					</p>
+					<span class="featured-read">阅读全文 <Icon name="ph:arrow-up-right" aria-hidden="true" /></span>
 				</div>
-				<h3>{{ currentArticle.title }}</h3>
-				<p v-if="currentArticle.description" class="featured-description">
-					{{ currentArticle.description }}
-				</p>
-				<span class="featured-read">阅读全文 <Icon name="ph:arrow-up-right" aria-hidden="true" /></span>
-			</div>
-			<NuxtImg v-if="currentArticle.image" :src="currentArticle.image" :alt="currentArticle.title" class="featured-image" width="180" height="135" loading="lazy" />
-		</ZRawLink>
-		<p v-else class="featured-empty">
-			暂时没有精选文章。
-		</p>
+				<NuxtImg v-if="currentArticle.image" :src="currentArticle.image" :alt="currentArticle.title" class="featured-image" width="180" height="135" loading="lazy" />
+			</ZRawLink>
+			<p v-else class="featured-empty">
+				暂时没有精选文章。
+			</p>
+		</Transition>
 	</div>
 </section>
 </template>
@@ -130,6 +155,31 @@ onUnmounted(() => clearInterval(autoPlayInterval))
 .carousel-count {
 	font-family: var(--font-monospace);
 	font-size: 0.625rem;
+}
+
+.featured-stage {
+	display: grid;
+
+	> * { grid-area: 1 / 1; }
+}
+
+.featured-slide-enter-active,
+.featured-slide-leave-active {
+	transition: opacity 320ms ease, transform 320ms ease;
+}
+
+.featured-slide-enter-from {
+	opacity: 0;
+	transform: translateY(6px);
+}
+
+.featured-slide-leave-to {
+	opacity: 0;
+	transform: translateY(-4px);
+}
+
+.featured-slide-leave-active {
+	pointer-events: none;
 }
 
 .featured-link {
@@ -206,6 +256,18 @@ onUnmounted(() => clearInterval(autoPlayInterval))
 :where(a, button):focus-visible {
 	outline: 2px solid var(--c-primary);
 	outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.featured-slide-enter-active,
+	.featured-slide-leave-active {
+		transition: none;
+	}
+
+	.featured-slide-enter-from,
+	.featured-slide-leave-to {
+		transform: none;
+	}
 }
 
 @media (max-width: 640px) {

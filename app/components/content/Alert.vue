@@ -16,14 +16,13 @@ const typeMap = {
 		title: '提醒',
 	},
 	info: {
-		icon: 'ph-info-bold',
-		// 使用 currentColor 会导致 --c-primary-soft 颜色混合错误
-		color: 'var(--c-text-1)',
+		icon: 'ph:info-bold',
+		color: 'var(--c-primary)',
 		title: '信息',
 	},
 	question: {
 		icon: 'ph:question-bold',
-		color: '#3AF',
+		color: 'var(--c-primary)',
 		title: '问题',
 	},
 	warning: {
@@ -44,7 +43,7 @@ const title = computed(() => props.title || typeMap[props.type].title)
 </script>
 
 <template>
-<div class="alert card" :style="{ '--c-primary': color }">
+<div class="alert card" :style="{ '--alert-color': color }">
 	<div class="alert-title">
 		<Icon :name="icon" />
 		<slot name="title">
@@ -60,14 +59,10 @@ const title = computed(() => props.title || typeMap[props.type].title)
 	margin: 1em 0;
 	padding: 0.5rem 1rem;
 	border: 0;
-	border-left: 2px solid var(--c-primary);
+	border-left: 2px solid var(--alert-color);
 	border-radius: 0;
 	background-color: var(--c-bg-2);
 	font-size: 0.9em;
-
-	@supports (color: color-mix(in srgb, transparent, transparent)) {
-		--c-primary-soft: color-mix(in srgb, var(--c-primary) 15%, transparent);
-	}
 
 	.alert-title {
 		display: flex;
@@ -75,7 +70,7 @@ const title = computed(() => props.title || typeMap[props.type].title)
 		gap: 0.5em;
 		margin: 0.5em 0;
 		font-weight: bold;
-		color: var(--c-primary);
+		color: var(--alert-color);
 
 		:deep(p) {
 			margin: 0;

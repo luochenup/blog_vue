@@ -14,10 +14,10 @@
 	--c-border-light: hsl(var(--hue-theme) 10% 25%);
 	--c-bg-a50: hsl(var(--hue-theme) 10% 10% / 50%);
 	--c-bg-a80: hsl(var(--hue-theme) 10% 10% / 80%);
-	--c-primary: hsl(var(--hue-theme) 100% 70%);
-	--c-primary-rgb: 100, 70%;
-	--c-primary-soft: hsl(var(--hue-theme) 100% 60% / 20%);
-	--c-primary-dark: hsl(var(--hue-theme) 100% 60%);
+	--c-primary: hsl(var(--hue-theme) 30% 72%);
+	--c-primary-rgb: 30, 72%;
+	--c-primary-soft: hsl(var(--hue-theme) 30% 64% / 18%);
+	--c-primary-dark: hsl(var(--hue-theme) 30% 64%);
 	--c-success: hsl(142deg 76% 36%);
 	--ld-bg-blur: var(--c-bg-a80);
 	--ld-bg-card: var(--c-bg-3);
@@ -27,7 +27,7 @@
 
 :root,
 .light {
-	--hue-theme: 220deg;
+	--hue-theme: 30deg;
 	--c-text: hsl(var(--hue-theme) 0% 0%);
 	--c-text-1: hsl(var(--hue-theme) 0% 20%);
 	--c-text-2: hsl(var(--hue-theme) 0% 40%);
@@ -43,12 +43,12 @@
 	--c-border-light: hsl(var(--hue-theme) 10% 85%);
 	--c-bg-a50: hsl(var(--hue-theme) 20% 98% / 50%);
 	--c-bg-a80: hsl(var(--hue-theme) 20% 98% / 80%);
-	--c-primary: hsl(var(--hue-theme) 100% 55%);
-	--c-primary-rgb: 100, 55%;
-	--c-primary-soft: hsl(var(--hue-theme) 100% 60% / 15%);
-	--c-primary-dark: hsl(var(--hue-theme) 100% 45%);
+	--c-primary: hsl(var(--hue-theme) 24% 36%);
+	--c-primary-rgb: 24, 36%;
+	--c-primary-soft: hsl(var(--hue-theme) 24% 44% / 12%);
+	--c-primary-dark: hsl(var(--hue-theme) 24% 28%);
 	--c-success: hsl(142deg 76% 36%);
-	--c-accent: hsl(180deg 70% 60%);
+	--c-accent: var(--c-primary);
 	--ld-bg-blur: var(--c-bg-1);
 	--ld-bg-card: var(--c-bg);
 	--ld-bg-active: var(--c-bg);
