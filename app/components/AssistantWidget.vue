@@ -644,15 +644,15 @@ const followupSuggestions = computed(() => {
 @media (max-width: 640px) {
 	.assistant-widget:not(.embedded) {
 		right: 1rem;
-		bottom: 5rem;
+		bottom: calc(5rem + env(safe-area-inset-bottom));
 	}
 
-	.assistant-panel { max-height: calc(100vh - 8rem); }
+	.assistant-panel { max-height: calc(100dvh - 9rem - env(safe-area-inset-bottom)); }
 
 	.assistant-launcher {
-		width: 42px;
-		height: 42px;
-		min-height: 42px;
+		width: 44px;
+		height: 44px;
+		min-height: 44px;
 	}
 }
 </style>

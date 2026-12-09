@@ -79,4 +79,25 @@ button {
 		color: var(--c-primary);
 	}
 }
+
+@media (max-width: $breakpoint-mobile) {
+	#z-panel {
+		display: flex;
+		align-items: center;
+		gap: 0.15rem;
+		right: 1rem;
+		bottom: calc(1rem + env(safe-area-inset-bottom));
+		padding: 0.2rem;
+		border-radius: 999px;
+		box-shadow: 0 5px 18px var(--c-bg-soft);
+	}
+
+	button {
+		display: grid;
+		place-items: center;
+		width: 44px;
+		height: 44px;
+		padding: 0;
+	}
+}
 </style>
