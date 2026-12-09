@@ -1,31 +1,18 @@
-<!-- https://vue-tippy.netlify.app/props/ -->
-<!-- 如果要点击触发，请使用 trigger="fucusin" 而非 "click" -->
-
-<script setup lang="ts">
-// 控制下拉菜单的显示状态
-const isVisible = ref(false)
-
-// 切换显示/隐藏状态
-function toggle() {
-	isVisible.value = !isVisible.value
-}
-</script>
-
 <template>
 <Tooltip
 	class="dropdown"
 	interactive
 	placement="bottom"
 	:arrow="false"
-	:hide-on-click="toggle"
+	:hide-on-click="true"
 	:offset="[0, 0]"
-	:visible="isVisible"
-	trigger="click"
-	@click-outside="isVisible = false"
+	trigger="manual"
 >
-	<slot :toggle="toggle" />
+	<template #default="{ show, hide, state }">
+		<slot :toggle="() => state.isVisible ? hide() : show()" />
+	</template>
 	<template #content="{ hide }">
-		<slot name="content" :hide="() => { hide(); isVisible = false }" />
+		<slot name="content" :hide="hide" />
 	</template>
 </Tooltip>
 </template>

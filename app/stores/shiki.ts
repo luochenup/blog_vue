@@ -27,8 +27,8 @@ export const useShikiStore = defineStore('shiki', () => {
 			? normalizeLanguage(lang)
 			: 'text',
 		themes: {
-			light: 'catppuccin-latte',
-			dark: 'one-dark-pro',
+			light: 'vitesse-light',
+			dark: 'vitesse-dark',
 		},
 		transformers: [
 			transformerNotationDiff(),
@@ -43,7 +43,12 @@ export const useShikiStore = defineStore('shiki', () => {
 			transformerMetaWordHighlight(),
 			transformerOptions?.includes('ignoreColorizedBrackets')
 				? {}
-				: transformerColorizedBrackets(),
+				: transformerColorizedBrackets({
+						themes: {
+							'vitesse-light': ['#7d7163', '#7d7163'],
+							'vitesse-dark': ['#b8aa98', '#b8aa98'],
+						},
+					}),
 			{
 				root: hast => ({
 					type: 'root',
@@ -69,19 +74,19 @@ export const useShikiStore = defineStore('shiki', () => {
 		const [
 			{ createHighlighterCore },
 			{ createJavaScriptRegexEngine },
-			catppuccinLatte,
-			oneDarkPro,
+			vitesseLight,
+			vitesseDark,
 		] = await Promise.all([
 			import('shiki/core'),
 			import('shiki/engine-javascript.mjs'),
-			import('shiki/themes/catppuccin-latte.mjs'),
-			import('shiki/themes/one-dark-pro.mjs'),
+			import('shiki/themes/vitesse-light.mjs'),
+			import('shiki/themes/vitesse-dark.mjs'),
 		])
 
 		return createHighlighterCore({
 			themes: [
-				catppuccinLatte,
-				oneDarkPro,
+				vitesseLight,
+				vitesseDark,
 			],
 			engine: createJavaScriptRegexEngine(),
 		})

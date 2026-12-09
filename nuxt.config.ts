@@ -63,6 +63,11 @@ export default defineNuxtConfig({
 	routeRules,
 
 	runtimeConfig: {
+		assistant: {
+			apiKey: process.env.NUXT_ASSISTANT_API_KEY || '',
+			baseUrl: process.env.NUXT_ASSISTANT_BASE_URL || 'https://api.openai.com/v1',
+			model: process.env.NUXT_ASSISTANT_MODEL || 'gpt-4.1-mini',
+		},
 		public: {
 			buildTime: new Date().toISOString(),
 			dailyDataMode: process.env.NUXT_PUBLIC_DAILY_DATA_MODE || 'api',

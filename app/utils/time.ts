@@ -68,12 +68,12 @@ export function isSameYear(date1?: string | Date, date2?: string | Date) {
 	return date1.getFullYear() === date2.getFullYear()
 }
 
-export function timeElapse(date?: Date | string, maxDepth = 2) {
+export function timeElapse(date?: Date | string, maxDepth = 2, now = Date.now()) {
 	if (!date)
 		return ''
 	if (typeof date === 'string')
 		date = new Date(date)
-	const msecPast = Date.now() - date.getTime()
+	const msecPast = now - date.getTime()
 	const intervals = [
 		{ label: '世纪', threshold: 1000 * 60 * 60 * 24 * 365.2422 * 100 },
 		{ label: '年', threshold: 1000 * 60 * 60 * 24 * 365.2422 },

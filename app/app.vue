@@ -11,6 +11,7 @@
 </div>
 <ZPanel />
 <ZPopover />
+<AssistantWidget />
 <DevtoolsNotice />
 </template>
 

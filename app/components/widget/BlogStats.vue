@@ -5,6 +5,20 @@ const appConfig = useAppConfig()
 const runtimeConfig = useRuntimeConfig()
 const buildTime = runtimeConfig.public.buildTime
 const { data: contentStats, error: statsError } = useBlogContentStats()
+// 将服务端的参考时刻带给客户端，避免 hydration 时相差几秒。
+const now = useState('blog-stats-now', () => Date.now())
+let clockTimer: ReturnType<typeof setInterval> | undefined
+
+onMounted(() => {
+	now.value = Date.now()
+	clockTimer = setInterval(() => {
+		now.value = Date.now()
+	}, 1000)
+})
+
+onBeforeUnmount(() => {
+	clearInterval(clockTimer)
+})
 
 const totalWords = computed(() => {
 	if (contentStats.value)
@@ -23,11 +37,11 @@ const yearlyTip = computed(() => {
 
 const blogStats = computed(() => [{
 	label: '运营时长',
-	value: timeElapse(appConfig.timeEstablished),
+	value: timeElapse(appConfig.timeEstablished, 2, now.value),
 	tip: `博客于${appConfig.timeEstablished}上线`,
 }, {
 	label: '上次更新',
-	value: timeElapse(buildTime),
+	value: timeElapse(buildTime, 2, now.value),
 	tip: `构建于${getLocaleDatetime(toZonedTime(buildTime, appConfig.timezone))}`,
 }, {
 	label: '总字数',

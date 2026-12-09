@@ -13,11 +13,13 @@ const builder = new XMLBuilder({
 })
 
 function mapEntry(item: FeedEntry) {
+	const title = item.title || item.sitenick || item.author
 	return {
-		$text: item.title || item.sitenick || item.author,
+		$text: title,
+		$title: title,
 		$type: 'rss',
 		$xmlUrl: item.feed,
-		$created: new Date(item.date).toISOString(),
+		$created: new Date(item.date).toUTCString(),
 		$description: item.desc,
 		$htmlUrl: item.link || item.feed,
 	}
@@ -38,9 +40,9 @@ export default defineEventHandler(async (_e) => {
 	const opml = {
 		$version: '2.0',
 		head: {
-			title: `${blogConfig.title}的友链订阅`,
-			dateCreated: new Date(blogConfig.timeEstablished).toISOString(),
-			dateModified: runtimeConfig.public.buildTime,
+			title: `${blogConfig.title}的博客订阅列表`,
+			dateCreated: new Date(runtimeConfig.public.buildTime).toUTCString(),
+			dateModified: new Date(runtimeConfig.public.buildTime).toUTCString(),
 			ownerName: blogConfig.author.name,
 			ownerEmail: blogConfig.author.email,
 			ownerId: blogConfig.author.homepage,
@@ -49,6 +51,8 @@ export default defineEventHandler(async (_e) => {
 		body: { outline: outlines },
 	}
 
+	setResponseHeader(_e, 'Content-Type', 'application/xml; charset=utf-8')
+	setResponseHeader(_e, 'Content-Disposition', 'attachment; filename="subscriptions.opml"')
 	return builder.build({
 		'?xml': { $version: '1.0', $encoding: 'UTF-8' },
 		opml,

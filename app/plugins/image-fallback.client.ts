@@ -64,8 +64,9 @@ export default defineNuxtPlugin((nuxtApp) => {
 		}
 	}
 
-	// Wait for hydration before mutating server-rendered images.
-	nuxtApp.hook('app:mounted', () => {
+	// app:mounted can run while async page components are still hydrating.
+	// Wait for Nuxt's root suspense before changing their server-rendered images.
+	onNuxtReady(() => {
 		hydrated = true
 		document.addEventListener('error', onError, true)
 		document.addEventListener('load', onLoad, true)

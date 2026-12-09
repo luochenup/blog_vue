@@ -233,11 +233,11 @@ const redirectRouteRules = Object.entries(redirectList)
 // @keep-sorted
 export const routeRules = <NitroConfig['routeRules']>{
 	...redirectRouteRules,
+	'/api/novels': { prerender: true, headers: { 'Content-Type': 'application/json' } },
 	'/api/stats': { headers: { 'Content-Type': 'application/json' } },
 	'/atom.xml': { prerender: true, headers: { 'Content-Type': 'application/atom+xml; charset=utf-8' } },
 	'/favicon.ico': { redirect: { to: blogConfig.favicon } },
-			'/luochen.opml': { prerender: true, headers: { 'Content-Type': 'application/xml' } },
-	'/api/novels': { prerender: true, headers: { 'Content-Type': 'application/json' } },
+	'/luochen.opml': { prerender: true, headers: { 'Content-Type': 'application/xml; charset=utf-8', 'Content-Disposition': 'attachment; filename="subscriptions.opml"' } },
 }
 
 export default blogConfig

@@ -114,8 +114,9 @@ reject_symlinks() {
     done
 }
 
-log "读取发布仓库 ${TARGET_BRANCH} 的现有历史…"
-git clone --single-branch --branch "${TARGET_BRANCH}" "${TARGET_REPO}" "${PUBLISH_DIR}"
+log "读取发布仓库 ${TARGET_BRANCH} 的最新提交…"
+# 只需当前分支顶端即可追加发布提交，减少传输；普通推送仍保留远程全部历史。
+git clone --depth 1 --single-branch --branch "${TARGET_BRANCH}" "${TARGET_REPO}" "${PUBLISH_DIR}"
 
 # 仅清理 mktemp 内的克隆，保留其 .git 与已有历史。
 find "${PUBLISH_DIR}" -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf -- {} +

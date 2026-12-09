@@ -41,9 +41,9 @@ export default [
 	{
         author: 'kzhik',
         desc: '分享设计与科技生活',
-        link: ' https://www.kzhik.cn/',
+        link: 'https://www.kzhik.cn/',
         feed: 'https://www.kzhik.cn/resources/rss.xml',
-        icon: ' https://www.kzhik.cn/avatar.webp',
+        icon: 'https://www.kzhik.cn/avatar.webp',
         avatar: 'https://www.kzhik.cn/avatar.webp',
         archs: ['Nuxt','服务器'],
         date: '2025-09-03',
@@ -52,8 +52,7 @@ export default [
 	{
         author: '落憾_EnLtLH',
         desc: '落人间，破三弦，忆李仙',
-        link: ' https://blog.enltlh.me/',
-        feed: 'https://www.kzhik.cn/resources/rss.xml',
+        link: 'https://blog.enltlh.me/',
         icon: 'https://cdn2.enltlh.me/pichub/1/2025/2231d2da22a739df.jpg',
         avatar: 'https://cdn2.enltlh.me/pichub/1/2025/2231d2da22a739df.jpg',
 		archs: ['Nuxt', 'Vercel'],

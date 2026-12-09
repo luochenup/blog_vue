@@ -11,8 +11,8 @@ useLayoutStore().setAside([])
 
 const profileTags = ['OceanBase', 'Java 后端', '工程实践', '生活随笔']
 const resources = [
-	{ title: 'RSS 订阅', description: '在阅读器里，接收博客的新文章。', link: '/atom.xml', action: '订阅源', icon: 'ph:rss-simple' },
-	{ title: 'OPML 导入', description: '将订阅列表带到你习惯的阅读器。', link: '/luochen.opml', action: '下载文件', icon: 'ph:files' },
+	{ title: 'Atom 订阅源', description: '在阅读器里订阅，接收博客的新文章。', link: '/atom.xml', action: '订阅源', icon: 'ph:rss-simple' },
+	{ title: 'OPML 订阅列表', description: '下载后导入阅读器，一次添加这些博客订阅。', link: '/luochen.opml', action: '下载 OPML', icon: 'ph:files' },
 	{ title: 'Nuxt', description: '这个博客所使用的开源框架。', link: 'https://github.com/nuxt/nuxt', action: '了解框架', icon: 'ph:code' },
 ]
 const careers = aboutConfig.careers.list.map((career) => {
