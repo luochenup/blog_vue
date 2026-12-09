@@ -9,7 +9,7 @@
 
 在项目根目录使用 Node.js 22 和 pnpm，先安装依赖，再选择检查或发布：
 
-项目的 `.npmrc` 已固定 Node.js 22.22.0，使用 `pnpm` 执行项目命令时会自动选用该版本，避免本机其他 Node.js 版本导致 SQLite 原生模块不兼容。本地开发运行 `pnpm dev`，打开 `http://localhost:3000/`。
+项目在 `package.json` 的 `engines.node` 中声明 Node.js 22，Vercel 据此选择构建运行时。不要在 `.npmrc` 中设置 `use-node-version`，Vercel 会拒绝该配置。本地可通过 `.nvmrc` 切换到 Node.js 22.22.0；`pnpm dev` 会显式使用该版本，发布脚本也会选择已安装的 Node 22，避免 SQLite 原生模块不兼容。开发地址为 `http://localhost:3000/`。
 
 同一目录只运行一个开发服务。如果提示 3000 端口已占用，应复用现有服务，或先在原终端停止后再启动；两个实例即使使用不同端口，也会同时写入 `.nuxt`，导致热更新报 500、`worker exited` 或缓存文件缺失。遇到这些错误，先停止重复实例，再重新启动；仍有文件缺失时，在服务全部停止后清理 `.nuxt` 缓存。运行生产构建或 `nuxt prepare` 前也要先停止开发服务。
 
