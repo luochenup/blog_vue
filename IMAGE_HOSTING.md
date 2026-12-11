@@ -1,37 +1,60 @@
-# 图床接入
+# 博客与图床域名
 
-图片继续存放在 [luochenup/blog](https://github.com/luochenup/blog)，由现有 Vercel 部署提供静态文件。不复制图片，不新增对象存储。
+图片继续存放在 [luochenup/blog](https://github.com/luochenup/blog)，由 Vercel `blog-image` 项目发布；博客源码仍由 [luochenup/blog_vue](https://github.com/luochenup/blog_vue) 的 `main` 分支触发 Vercel `blog-vue` 部署。不迁移图片，不新增对象存储。
 
-- 源站：`https://blog-image-umber.vercel.app`
-- 当前访问域名：见 `image-host.config.json` 的 `baseURL`。接入 CDN 前使用 Vercel 地址恢复图片。
-- 旧域名 `luochenup.xyz` 已指向域名停放服务，不能继续用作图片链接。
+| 用途 | 对外地址 | Vercel 备用地址 |
+| --- | --- | --- |
+| 博客 | https://blog.luochenup.top | https://blog-vue-phi.vercel.app |
+| 图床 | https://img.luochenup.top | https://blog-image-umber.vercel.app |
 
-## EdgeOne 控制台
+## DNS 与 HTTPS
 
-先准备一个可以管理 DNS 的域名，建议使用 `img.你的域名`。`vercel.app` 的子域名只能作为源站，不能替代你自己可验证的加速域名。
+域名在 Spaceship 管理，使用 `launch1.spaceship.net`、`launch2.spaceship.net`。以下两条 CNAME 已添加，两个自定义域名均已在对应 Vercel 项目的 Production 环境验证通过，由 Vercel 自动管理 HTTPS 证书。
 
-1. 在 [腾讯云国内站 EdgeOne 控制台](https://console.cloud.tencent.com/edgeone) 确认免费套餐与接入区域。中国大陆节点通常要求加速域名完成备案；无备案时选择套餐实际允许的境外区域，国内访问效果需要实测。[官方兑换页面](https://edgeone.ai/zh/redemption) 将需要中国大陆加速的用户导向国内站，国际站的免费套餐宣传不能直接视作大陆节点权益。
-2. 添加你持有的站点，优先选择 CNAME 接入（以账号实际开放方式为准）。只调整图片子域名，保留现有博客和邮箱记录。
-3. 添加图片加速域名，源站类型选择域名，填写 `blog-image-umber.vercel.app`。回源协议使用 HTTPS，回源端口 443，**回源 Host 设置为 `blog-image-umber.vercel.app`**。避免把 CDN 自身域名填入源站，造成循环回源。
-4. 按控制台指引完成域名所有权验证和 CNAME 记录；启用托管 HTTPS 证书并确认签发成功。
-5. 为图片扩展名设置边缘缓存 30 天、浏览器缓存 1 天，保留查询参数用于版本更新。错误响应不做长时间缓存。文件同名覆盖后，需要刷新对应 CDN URL；优先用新文件名上传。
-6. 确认 `https://img.你的域名/obs.webp` 返回图片后，在博客目录执行：
+| 名称 | 类型 | 目标 | TTL |
+| --- | --- | --- | --- |
+| blog | CNAME | 1d54397e274216db.vercel-dns-017.com | 30 分钟 |
+| img | CNAME | 5500cf665561c9c6.vercel-dns-017.com | 30 分钟 |
 
-   ```bash
-   pnpm images:cdn https://img.你的域名 --dry-run
-   pnpm images:cdn https://img.你的域名
-   ```
+Vercel 如提示调整记录，以该项目 Domains 页面给出的目标为准。不要把另一项目的 CNAME 目标互换。
 
-命令会先校验所有已引用图片的 HTTP 状态及图片类型，全部通过后才更新 `blog.config.ts`、Markdown 图片链接和 `image-host.config.json`，保留路径、查询参数及文件名。发布博客后生效。
+当前使用 Vercel 自带的 CDN，没有另购 CDN 套餐，也没有启用 EdgeOne。自定义域名本身不代表已获得中国大陆节点或改善了国内访问速度，需在实际国内网络中验证。
 
-本图床域名不加入 `blog.config.ts` 的 `imageDomains`，让 Nuxt Image 直接使用 CDN 地址，避免经博客的 Vercel 图片优化服务二次转发。第三方图片的既有处理方式由原配置控制。
+## 图片上传与链接
+
+继续按原方式将图片提交到 `luochenup/blog`，Vercel 部署完成后，使用 `https://img.luochenup.top/原文件路径`。例如：
+
+```text
+https://img.luochenup.top/obs.webp
+```
+
+`image-host.config.json` 中的 `origin` 保留 Vercel 备用域名，`baseURL` 已切换为 `https://img.luochenup.top`。博客配置和文章的 40 处图片链接已切换，39 个不同的图片地址均已通过 HTTP 状态及图片类型校验。旧域名 `luochenup.xyz` 已失效，不再使用。
+
+图床域名不加入 `blog.config.ts` 的 `imageDomains`，Nuxt Image 直接使用图床地址，避免图片经博客项目二次转发。
+
+后续更换域名可以执行：
+
+```bash
+pnpm images:cdn https://img.你的域名 --dry-run
+pnpm images:cdn https://img.你的域名
+```
+
+命令会先校验所有已引用图片，全部通过后才更新配置和文章，保留路径、查询参数及文件名。
+
+## EdgeOne 后续可选方案
+
+2026-12-11 核对的 [EdgeOne 免费套餐服务协议](https://cloud.tencent.com/document/product/1552/118985) 明确限制高比例图片等媒体文件分发，不适合把本项目作为纯图床接入免费套餐，因此未开通。
+
+[套餐对比](https://cloud.tencent.com/document/product/1552/94165) 显示，支持媒体文件的个人版常规价格为 29.9 元/月，含 50 GB 计费流量与 300 万次请求；购买页当日展示首月 9.9 元优惠。价格及优惠以结算时为准。不同区域消耗流量的倍率不同，超额可能产生额外费用。付费接入与购买须另行确认。
+
+如果将来开通支持图床的套餐，可以保持现有图片和 GitHub 上传方式，配置 `img.luochenup.top` 加速，源站填写 `blog-image-umber.vercel.app`、HTTPS 443，回源 Host 同样填写 `blog-image-umber.vercel.app`。完成域名验证和证书签发后，按 EdgeOne 提供的目标修改 `img` 的 CNAME 即可。不要将加速域名本身作为源站，以免循环回源。是否可用中国大陆节点仍取决于域名备案、套餐与接入区域要求。
 
 ## 回退
+
+仅撤回博客中的图片自定义域名链接：
 
 ```bash
 pnpm images:cdn https://blog-image-umber.vercel.app
 ```
 
-新图片仍按原方式提交至 `luochenup/blog`。Vercel 部署完成后，使用当前 `baseURL` 拼接相同文件路径。
-
-CDN 免费不等于源站无限额，源站仍受 Vercel 套餐额度约束。是否已启用中国大陆节点、实际缓存命中情况与访问延迟，需要在账号和国内网络中确认；本地改好链接不代表 EdgeOne 已上线。
+然后发布博客。若未来接入 EdgeOne 后需要退回 Vercel，将 `img` 的 CNAME 恢复为上表目标。Vercel 的流量和请求仍受现有套餐额度约束。

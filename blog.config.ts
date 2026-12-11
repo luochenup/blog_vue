@@ -15,7 +15,7 @@ const blogConfig = {
 		name: '落尘up',
 		avatar: '/img/avatar.png',
 		email: '969488647@qq.com',
-		homepage: 'https://blog-vue-phi.vercel.app/',
+		homepage: 'https://blog.luochenup.top/',
 		bio: 'OceanBase技术工程师，热爱技术分享和生活记录',
 	},
 	
@@ -61,13 +61,13 @@ const blogConfig = {
 				{ desc: 'EDU,计算机科学与技术', color: '#357ef5' },
 				{ desc: 'WORK，Oceanbase技术支持', color: '#357ef5' }
 			],
-			img: 'https://blog-image-umber.vercel.app/time.png'
+			img: 'https://img.luochenup.top/time.png'
 		},
 		map: {
 			title: '技术支援范围',
 			StrengthenTitle: '中国·郑州 | 云端支持',
-			background: 'https://blog-image-umber.vercel.app/PicGozdark.webp',
-			backgroundDark: 'https://blog-image-umber.vercel.app/PicGozdark.webp'
+			background: 'https://img.luochenup.top/PicGozdark.webp',
+			backgroundDark: 'https://img.luochenup.top/PicGozdark.webp'
 		},
 		selfInfo: {
 			selfInfoTips1: '生于',
@@ -91,7 +91,7 @@ const blogConfig = {
 			game_tips: '爱好游戏',
 			game_title: 'cf',
 			game_uid: '游戏ID:汶身',
-			game_bg: 'https://blog-image-umber.vercel.app/PicGocf.webp'
+			game_bg: 'https://img.luochenup.top/PicGocf.webp'
 		},
 		comic: {
 			comic_tips: '爱好番剧',
@@ -100,27 +100,27 @@ const blogConfig = {
 				{
 					name: '咒术回战',
 					href: 'https://www.bilibili.com/bangumi/media/md28229899/?spm_id_from=666.25.b_6d656469615f6d6f64756c65.1',
-					cover: 'https://blog-image-umber.vercel.app/PicGozhoushu.png'
+					cover: 'https://img.luochenup.top/PicGozhoushu.png'
 				},
 				{
 					name: '紫罗兰永恒花园',
 					href: 'https://www.bilibili.com/bangumi/media/md8892/?spm_id_from=666.25.b_6d656469615f6d6f64756c65.1',
-					cover: 'https://blog-image-umber.vercel.app/PicGoziluolan.png'
+					cover: 'https://img.luochenup.top/PicGoziluolan.png'
 				},
 				{
 					name: '鬼灭之刃',
 					href: 'https://www.bilibili.com/bangumi/media/md22718131/?spm_id_from=666.25.b_6d656469615f6d6f64756c65.1',
-					cover: 'https://blog-image-umber.vercel.app/PicGoguimie.png'
+					cover: 'https://img.luochenup.top/PicGoguimie.png'
 				},
 				{
 					name: '间谍过家家',
 					href: 'https://www.bilibili.com/bangumi/media/md28237119',
-					cover: 'https://blog-image-umber.vercel.app/PicGoan.png'
+					cover: 'https://img.luochenup.top/PicGoan.png'
 				},
 				{
 					name: '火影忍者',
 					href: 'https://www.bilibili.com/bangumi/media/md28369403',
-					cover: 'https://blog-image-umber.vercel.app/PicGohuoying.png'
+					cover: 'https://img.luochenup.top/PicGohuoying.png'
 				}
 			]
 		},
@@ -133,7 +133,7 @@ const blogConfig = {
 		music: {
 			music_tips: '音乐偏好',
 			music_title: '钢琴曲、民谣、华语流行',
-			music_bg: 'https://blog-image-umber.vercel.app/PicGominyao.jpg',
+			music_bg: 'https://img.luochenup.top/PicGominyao.jpg',
 			music_link: '/music'
 		}
 	}, 
@@ -146,7 +146,7 @@ const blogConfig = {
 	language: 'zh-CN',
 	timeEstablished: '2019-12-07',
 	timezone: 'Asia/Shanghai',
-	url: 'https://blog-vue-phi.vercel.app/',
+	url: 'https://blog.luochenup.top/',
 
 	defaultCategory: ['未分类'],
 

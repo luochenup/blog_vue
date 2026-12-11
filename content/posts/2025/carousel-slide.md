@@ -8,7 +8,7 @@ date: 2025-09-05 14:29:02
 
 updated: 2025-09-05 14:29:02
 
-image: https://blog-image-umber.vercel.app/lunbo.webp
+image: https://img.luochenup.top/lunbo.webp
 
 categories: [魔改]
 
@@ -199,4 +199,4 @@ const { data: featuredArticles } = await useFeaturedArticles(5, 1)
 
 ## 最终效果
 
-![lunbotu](https://blog-image-umber.vercel.app/lunbotu.gif)
+![lunbotu](https://img.luochenup.top/lunbotu.gif)

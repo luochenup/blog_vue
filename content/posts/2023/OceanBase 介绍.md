@@ -3,7 +3,7 @@ title: OceanBase 介绍
 description: 本文旨在介绍—一款由蚂蚁集团自主研发的金融级分布式数据库，其凭借"三地五中心"的容灾架构和多项核心技术优势，已成为企业级数据库领域的标杆产品。
 date: 2023-03-06 09:00:00
 updated: 2023-03-06 09:00:00
-image:  https://blog-image-umber.vercel.app/obs.webp
+image:  https://img.luochenup.top/obs.webp
 categories: [工作]
 tags: [Oceanbase]
 ---

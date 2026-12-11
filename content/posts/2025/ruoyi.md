@@ -4,7 +4,7 @@ title: 若依框架
 description: 本文档旨在系统介绍基于若依开源框架的前后端分离项目架构、功能模块等。通过阅读本文档，读者能够快速掌握若依框架的核心功能，了解前后端分离模式下的项目搭建、配置、开发，为团队开发提供标准化参考。
 date: 2025-08-24 01:16:02
 updated: 2025-08-24 03:27:42
-image: https://blog-image-umber.vercel.app/Canvas-Ruom-2.webp
+image: https://img.luochenup.top/Canvas-Ruom-2.webp
 categories: [代码]
 tags: [代码, 后端, 框架]
 recommend: true
@@ -87,12 +87,12 @@ recommend: true
 
 File` -> `Project Structure
 
-![image-20250525144514039](https://blog-image-umber.vercel.app/PicGoimage-20250525144514039.png)
+![image-20250525144514039](https://img.luochenup.top/PicGoimage-20250525144514039.png)
 
 **Maven**：
 打开idea菜单 `Settings | Build, Execution, Deployment | Build Tools | Maven`
 
-![image-20250525145258334](https://blog-image-umber.vercel.app/PicGoimage-20250525145258334.png)
+![image-20250525145258334](https://img.luochenup.top/PicGoimage-20250525145258334.png)
 
 3.修改数据源等配置信息
 
@@ -121,11 +121,11 @@ spring:
 
  3.导入sql数据文件，sql文件存在于下载的项目中(如下图片navicate配置截图)：
 
-![image-20250525150154694](https://blog-image-umber.vercel.app/PicGoimage-20250525150154694.png)
+![image-20250525150154694](https://img.luochenup.top/PicGoimage-20250525150154694.png)
 
 4.启动项目` [RuoYiApplication.java](../../IdeaProjects/RuoYi-Vue-master/ruoyi-admin/src/main/java/com/ruoyi/RuoYiApplication.java) `
 
-![image-20250525150626270](https://blog-image-umber.vercel.app/PicGoimage-20250525150626270.png)
+![image-20250525150626270](https://img.luochenup.top/PicGoimage-20250525150626270.png)
 
 #### 前端
 
@@ -133,7 +133,7 @@ spring:
 
 2.进入项目等控制台,安装对应依赖：
 
-![image-20250525151349650](https://blog-image-umber.vercel.app/PicGoimage-20250525151349650.png)
+![image-20250525151349650](https://img.luochenup.top/PicGoimage-20250525151349650.png)
 
 ```
 npm install
@@ -146,8 +146,8 @@ npm run dev
 
 ```
 
-![image-20250525152244535](https://blog-image-umber.vercel.app/PicGoimage-20250525152244535.png)
+![image-20250525152244535](https://img.luochenup.top/PicGoimage-20250525152244535.png)
 
 打开浏览器，输入：local:ip  默认账户/密码 admin/admin123
 
-![image-20250525152447410](https://blog-image-umber.vercel.app/PicGoimage-20250525152447410.png)
+![image-20250525152447410](https://img.luochenup.top/PicGoimage-20250525152447410.png)

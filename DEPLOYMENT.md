@@ -3,9 +3,10 @@
 发布仓库：[luochenup/blog_vue](https://github.com/luochenup/blog_vue)，分支为 `main`。Vercel 会在该分支更新后自动构建和部署。
 
 - Vercel 项目：<https://vercel.com/luochenups-projects/blog-vue>
-- 当前线上地址：<https://blog-vue-phi.vercel.app/>
+- 当前线上地址：<https://blog.luochenup.top/>
+- Vercel 备用地址：<https://blog-vue-phi.vercel.app/>
 
-原自定义域名已过期，当前使用上述 Vercel 临时域名。
+博客自定义域名已接入 Vercel Production；站点地址、作者主页、订阅源与 SEO 元数据统一使用 `blog.luochenup.top`。图床使用 `img.luochenup.top`，见 [IMAGE_HOSTING.md](./IMAGE_HOSTING.md)。
 
 在项目根目录使用 Node.js 22 和 pnpm，先安装依赖，再选择检查或发布：
 
