@@ -3,7 +3,7 @@ title: 天气模块
 description: 本站中天气模块是一个显示郑州地区天气信息的小部件（站长身处郑州）,该模块通过调用第三方天气API获取实时天气数据，并以美观的卡片形式展示出来。
 date: 2025-09-01 01:00:00
 updated: 2025-09-01 01:00:00
-image: https://www.luochenup.xyz/weather.webp
+image: https://blog-image-umber.vercel.app/weather.webp
 categories: [魔改]
 recommend: 3
 ---

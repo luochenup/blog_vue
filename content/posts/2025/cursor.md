@@ -3,7 +3,7 @@ title: 实战Cursor
 description: Cursor 是基于 VS Code 开发的一款编辑器，它在保留 VS Code 强大功能和熟悉操作体验的同时，专注于集成 AI 技术，帮助开发者更高效地编写代码。
 date: 2025-08-24 02:16:02
 updated: 2025-08-24 04:27:42
-image: https://www.luochenup.xyz/Canvas-Ruom.webp
+image: https://blog-image-umber.vercel.app/Canvas-Ruom.webp
 categories: [代码]
 tags: [AI]
 recommend: 5
@@ -17,7 +17,7 @@ Cursor 是基于 [VS Code](https://code.visualstudio.com) 开发的一款编辑�
 
 关于如何安装，注册，可参考各种视频进行下载学习，如下展示Cursor 界面的组成部分
 
-![image-20250602143401522](https://luochenup.xyz/image-20250602143401522.png)
+![image-20250602143401522](https://blog-image-umber.vercel.app/image-20250602143401522.png)
 
 # AI 代码生成实践
 
@@ -25,7 +25,7 @@ Cursor 是基于 [VS Code](https://code.visualstudio.com) 开发的一款编辑�
 
 依据[sping ai 文档](/2025/sring-ai)，已经可以初步调用ai的api进行自定义，但是实际的输出很单调，而且每次都需要在地址框输入自己的message很繁琐，希望可以达到deepseek的方式，能够一直交互式的咨询，开发一个属于自己的gpt
 
-![image-20250602144230984](https://luochenup.xyz/image-20250602144230984.png)
+![image-20250602144230984](https://blog-image-umber.vercel.app/image-20250602144230984.png)
 
 ## 上手cursor
 
@@ -571,7 +571,7 @@ ReactDOM.createRoot(document.getElementById('root')!).render(
 
 界面可以正常访问，报错ai服务器错误，实际查看请求状态为200
 
-![image-20250602145203060](https://luochenup.xyz/image-20250602145203060.png)
+![image-20250602145203060](https://blog-image-umber.vercel.app/image-20250602145203060.png)
 
 ### 三次对话
 
@@ -809,10 +809,10 @@ public String chat(@RequestParam String message) {
 
 按照上述变更，给程序添加了跨域的Configuration，随后功能正常，获取接口数据正常，映射正常
 
-![image-20250602145446330](https://luochenup.xyz/image-20250602145446330.png)
+![image-20250602145446330](https://blog-image-umber.vercel.app/image-20250602145446330.png)
 
 # AI一天，人间一年
 
 仅仅和Cursor进行了三次交互，就做出了属于自己的gpt，深感震撼ai的伟大，这也是为什么有**AI一天,人间一年**的说法
 
-![image-20250602145954039](https://luochenup.xyz/image-20250602145954039.png)
+![image-20250602145954039](https://blog-image-umber.vercel.app/image-20250602145954039.png)

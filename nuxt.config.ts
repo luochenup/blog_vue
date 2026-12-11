@@ -1,5 +1,6 @@
 import process from 'node:process'
 import blogConfig, { routeRules } from './blog.config'
+import imageHostConfig from './image-host.config.json'
 import packageJson from './package.json'
 
 const isVercel = process.env.VERCEL === '1' || process.env.NITRO_PRESET === 'vercel'
@@ -198,7 +199,8 @@ ${packageJson.homepage}
 	image: {
 		// Netlify 需要特殊处理
 		provider: process.env.NUXT_IMAGE_PROVIDER,
-		domains: blogConfig.imageDomains,
+		// 图床图片直接访问 CDN，避免再经过本站的 Vercel/IPX 图片优化。
+		domains: blogConfig.imageDomains.filter(domain => domain !== new URL(imageHostConfig.baseURL).hostname),
 		ipx: {
 			http: { fetchOptions: remoteImageFetchOptions },
 		},

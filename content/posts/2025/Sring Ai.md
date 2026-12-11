@@ -3,7 +3,7 @@ title: Spring Ai-入门
 description: 在当今这样一个快速发展的技术时代，人工智能（AI）已经成为各行各业的一种标配。而作为一款主流的Java应用开发框架Spring，肯定会紧跟时代的潮流，所以，推出了Spring Ai
 date: 2025-08-23 01:16:02
 updated: 2025-08-23 03:27:42
-image: https://www.luochenup.xyz/springai.webp
+image: https://blog-image-umber.vercel.app/springai.webp
 categories: [代码]
 tags: [AI编程, 后端, 框架]
 recommend: true
@@ -16,7 +16,7 @@ recommend: true
 
 在当今这样一个快速发展的技术时代，人工智能（AI）已经成为各行各业的一种标配。而作为一款主流的Java应用开发框架Spring，肯定会紧跟时代的潮流，所以，推出了[Spring AI框架](https://spring.io/projects/spring-ai)。
 
-![image-20250527113021339](https://luochenup.xyz/image-20250527113021339.png)
+![image-20250527113021339](https://blog-image-umber.vercel.app/image-20250527113021339.png)
 
 * Spring AI是一个AI工程领域的应用程序框架；
 * Spring AI 是 AI 工程的应用框架。其目标是将 Spring 生态系统设计原则（如可移植性和模块化设计）应用于 AI 领域，并促进使用 POJO 作为应用程序的构建块到 AI 领域。
@@ -36,7 +36,7 @@ recommend: true
 
 * 根据自己需要，自行充值
 
-![image-20250527113251707](https://luochenup.xyz/image-20250527113251707.png)
+![image-20250527113251707](https://blog-image-umber.vercel.app/image-20250527113251707.png)
 
 ### 创建springboot项目
 
@@ -225,4 +225,4 @@ public class ChatDeepSeekController {
 
 * 测试：
 
-![image-20250527113836532](https://luochenup.xyz/image-20250527113836532.png)
+![image-20250527113836532](https://blog-image-umber.vercel.app/image-20250527113836532.png)

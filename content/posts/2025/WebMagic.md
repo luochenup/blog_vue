@@ -3,7 +3,7 @@ title:  WebMagic-入门
 description: WebMagic是一个简单灵活的 Java 爬虫框架，基于流行的爬虫工具 Scrapy 的设计思想实现。它提供了爬虫开发的核心功能，并遵循"微内核+插件"的设计模式，使得开发者可以灵活扩展功能。
 date: 2025-08-22 01:16:02
 updated: 2025-08-22 03:27:42
-image: https://www.luochenup.xyz/kun.webp
+image: https://blog-image-umber.vercel.app/kun.webp
 categories: [代码]
 tags: [后端, 框架]
 recommend: true
@@ -39,7 +39,7 @@ recommend: true
 
 ## WebMagic的执行过程
 
-![image-20250526150555062](https://www.luochenup.xyz/webmagic.png)
+![image-20250526150555062](https://blog-image-umber.vercel.app/webmagic.png)
 
 
 
@@ -100,7 +100,7 @@ public class MyPageProcesser implements PageProcessor {
 ```
 
 运行输出结果如下：
-![image-20250526155359357](https://luochenup.xyz/image-20250526155359357.png)
+![image-20250526155359357](https://blog-image-umber.vercel.app/image-20250526155359357.png)
 
 ### 获取爬虫数据
 
@@ -164,7 +164,7 @@ xpath
 ```
 {% label 注意：xpath的表达式看懂即可，不需要硬记，可通过粘贴复制的方式，如csdn官网，直接复制： red %}
 
-![image-20250526181335338](https://luochenup.xyz/image-20250526181335338.png)
+![image-20250526181335338](https://blog-image-umber.vercel.app/image-20250526181335338.png)
 
 ### 采集爬虫内容
 
@@ -208,4 +208,4 @@ public class MyPageProcesser implements PageProcessor {
 ```
 
 实际输出结果：
-![image-20250526182227686](https://luochenup.xyz/image-20250526182227686.png)
+![image-20250526182227686](https://blog-image-umber.vercel.app/image-20250526182227686.png)

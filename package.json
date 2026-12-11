@@ -18,6 +18,7 @@
     "deploy": "bash deploy.sh",
     "test": "node --experimental-strip-types --test tests/*.test.mjs",
     "data:refresh": "node scripts/refresh-daily-data.mjs",
+    "images:cdn": "node scripts/set-image-host.mjs",
     "generate": "pnpm data:refresh && cross-env NUXT_PUBLIC_DAILY_DATA_MODE=static NODE_OPTIONS='--experimental-global-webcrypto' NITRO_LINK_CHECKER_EXTERNAL=false NITRO_LINK_CHECKER_CONCURRENCY=3 NITRO_LINK_CHECKER_TIMEOUT=3000 nuxt generate",
     "preview": "nuxt preview",
     "lint": "stylelint '**/*.{vue,scss}'",
