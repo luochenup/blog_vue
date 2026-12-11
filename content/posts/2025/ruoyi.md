@@ -4,7 +4,7 @@ title: 若依框架
 description: 本文档旨在系统介绍基于若依开源框架的前后端分离项目架构、功能模块等。通过阅读本文档，读者能够快速掌握若依框架的核心功能，了解前后端分离模式下的项目搭建、配置、开发，为团队开发提供标准化参考。
 date: 2025-08-24 01:16:02
 updated: 2025-08-24 03:27:42
-image: https://img.luochenup.top/Canvas-Ruom-2.webp
+image: /img/covers/ruoyi.svg
 categories: [代码]
 tags: [代码, 后端, 框架]
 recommend: true

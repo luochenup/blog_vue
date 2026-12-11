@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="300" viewBox="0 0 480 300" fill="none">
+  <title>Spring AI：生长的枝叶与连接的节点</title>
+  <path fill="#f2efe7" d="M0 0h480v300H0z"/>
+  <circle cx="242" cy="144" r="83" fill="#dce0d1"/>
+  <g stroke="#c9c3b7" stroke-width="1">
+    <path d="M40 44h400M40 256h400M56 32v236M424 32v236"/>
+    <circle cx="240" cy="146" r="103" stroke-dasharray="3 7"/>
+    <path d="M106 146h268M240 43v204"/>
+  </g>
+  <g stroke="#71775f" stroke-width="1.5">
+    <path d="M240 230v-93m0 51-50-36m50 10 52-41m-52 16-26-42"/>
+    <path fill="#a6b096" d="M239 168c-51 4-70-20-70-49 40-2 65 11 70 49Z"/>
+    <path fill="#bac3a9" d="M241 145c0-44 25-67 64-68 1 39-22 66-64 68Z"/>
+    <path d="m185 132 54 36m2-23 45-46"/>
+    <path d="m180 101-32-18m158 59 38-9m-56 61 30 28M176 200l-23 16"/>
+    <circle cx="142" cy="80" r="7" fill="#f8f5ed"/>
+    <circle cx="351" cy="131" r="7" fill="#f8f5ed"/>
+    <circle cx="323" cy="227" r="7" fill="#b99973"/>
+    <circle cx="147" cy="220" r="7" fill="#f8f5ed"/>
+    <path d="M207 237h66"/>
+  </g>
+</svg>

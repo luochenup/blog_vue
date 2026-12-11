@@ -8,7 +8,7 @@ date: 2025-09-05 14:29:02
 
 updated: 2025-09-05 14:29:02
 
-image: https://img.luochenup.top/lunbo.webp
+image: /img/covers/carousel.svg
 
 categories: [魔改]
 

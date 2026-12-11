@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="300" viewBox="0 0 480 300" fill="none">
+  <title>在平凡中寻找真实的自我：窗边的阳光与一枝植物</title>
+  <path fill="#f2efe7" d="M0 0h480v300H0z"/>
+  <g stroke="#c9c3b7" stroke-width="1">
+    <path d="M40 44h400M40 256h400M56 32v236M424 32v236"/>
+    <path d="M80 235h320"/>
+  </g>
+  <path fill="#e6ddc9" d="M130 222V81h179v141z"/>
+  <circle cx="251" cy="121" r="31" fill="#d0ad7b"/>
+  <path fill="#c2c7b3" d="M130 187c42-45 79-30 100-7 27-42 55-47 79-35v77H130z"/>
+  <g stroke="#77715f" stroke-width="1.5">
+    <path d="M130 222V70h179v152M219 70v152M130 153h179M114 223h218"/>
+    <path fill="#f8f5ed" d="m318 208 5 30h35l6-30z"/>
+    <path d="M341 208v-70m0 34-21-16m21 32 20-15"/>
+    <path fill="#a9b095" d="M340 165c-20-1-27-9-29-25 20 0 28 9 29 25Zm2 17c0-18 10-27 27-27-1 17-10 27-27 27Z"/>
+    <path d="M323 244h36"/>
+  </g>
+</svg>

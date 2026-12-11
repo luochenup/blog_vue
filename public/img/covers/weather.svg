@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="300" viewBox="0 0 480 300" fill="none">
+  <title>天气模块：太阳、云与气象观测线</title>
+  <path fill="#f2efe7" d="M0 0h480v300H0z"/>
+  <g stroke="#c9c3b7" stroke-width="1">
+    <path d="M40 44h400M40 256h400M56 32v236M424 32v236"/>
+    <circle cx="240" cy="148" r="103" stroke-dasharray="3 7"/>
+    <path d="M95 148h290M240 48v200"/>
+  </g>
+  <circle cx="207" cy="116" r="49" fill="#d8bb8b"/>
+  <g stroke="#777160" stroke-width="1.5">
+    <circle cx="207" cy="116" r="49"/>
+    <path d="M207 55V42m-61 74h-13m30-43-10-10m97 10 10-10M207 190v17"/>
+    <path fill="#f7f4ec" d="M185 191a30 30 0 0 1-1-60 45 45 0 0 1 85-10 35 35 0 0 1 37 32 19 19 0 0 1-2 38Z"/>
+    <path d="m202 209-9 17m48-17-9 17m48-17-9 17" stroke="#87958a" stroke-width="2"/>
+    <path d="M329 90v119m-5-108h10m-10 20h10m-10 20h10m-10 20h10m-10 20h10" stroke="#a6a08f"/>
+  </g>
+  <circle cx="329" cy="220" r="7" fill="#87958a"/>
+</svg>

@@ -10,7 +10,7 @@ const categoryIcon = computed(() => getCategoryIcon(categoryLabel.value))
 </script>
 
 <template>
-<ZRawLink class="article-row" :class="{ 'has-cover': image }">
+<ZRawLink class="article-row" :class="{ 'has-cover': image }" :aria-label="title">
 	<article class="article-summary">
 		<h2 class="article-title">
 			{{ title }}
@@ -33,7 +33,7 @@ const categoryIcon = computed(() => getCategoryIcon(categoryLabel.value))
 			<span v-if="readingTime?.words" class="article-words">{{ formatNumber(readingTime.words) }} 字</span>
 		</div>
 	</article>
-	<NuxtImg v-if="image" class="article-cover" :src="image" :alt="title" loading="lazy" />
+	<ZCover v-if="image" class="article-cover" :src="image" alt="" loading="lazy" />
 </ZRawLink>
 </template>
 
@@ -102,8 +102,9 @@ const categoryIcon = computed(() => getCategoryIcon(categoryLabel.value))
 .article-cover {
 	align-self: center;
 	width: 148px;
-	height: 112px;
-	object-fit: cover;
+	height: auto;
+	aspect-ratio: 8 / 5;
+	object-fit: contain;
 }
 
 @media (max-width: 540px) {
@@ -120,7 +121,7 @@ const categoryIcon = computed(() => getCategoryIcon(categoryLabel.value))
 	.article-cover {
 		align-self: start;
 		width: 88px;
-		height: 88px;
+		height: auto;
 		margin-top: 0.3rem;
 	}
 }

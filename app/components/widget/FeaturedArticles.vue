@@ -19,7 +19,7 @@ const { data: featuredArticles } = await useFeaturedArticles(5, 1)
 						<span v-if="article.readingTime?.words">{{ formatNumber(article.readingTime.words) }} 字</span>
 					</div>
 				</div>
-				<NuxtImg v-if="article.image" :src="article.image" :alt="article.title" class="featured-image" width="72" height="72" loading="lazy" />
+				<ZCover v-if="article.image" :src="article.image" alt="" class="featured-image" loading="lazy" />
 			</ZRawLink>
 		</li>
 	</ol>
@@ -95,7 +95,7 @@ const { data: featuredArticles } = await useFeaturedArticles(5, 1)
 	width: 3.5rem;
 	height: 3.5rem;
 	background: var(--c-bg-2);
-	object-fit: cover;
+	object-fit: contain;
 }
 
 .featured-empty {

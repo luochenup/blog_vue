@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="300" viewBox="0 0 480 300" fill="none">
+  <title>若依框架：模块化的管理界面</title>
+  <path fill="#f2efe7" d="M0 0h480v300H0z"/>
+  <circle cx="154" cy="135" r="68" fill="#dce0d3"/>
+  <g stroke="#c9c3b7" stroke-width="1">
+    <path d="M40 44h400M40 256h400M56 32v236M424 32v236"/>
+    <path d="M240 44v212" stroke-dasharray="3 7"/>
+  </g>
+  <g stroke="#676456" stroke-width="1.5">
+    <path fill="#f8f5ed" d="M103 71h274v160H103z"/>
+    <path fill="#e7e6da" d="M103 71h57v160h-57z"/>
+    <path d="M160 99h217M117 87h29m-29 31h23m-23 17h23m-23 17h23m-23 17h23"/>
+    <path fill="#d5c6af" d="M177 115h51v36h-51z"/>
+    <path fill="#d7ddcf" d="M241 115h51v36h-51z"/>
+    <path fill="#e2dbcf" d="M305 115h51v36h-51z"/>
+    <path d="M177 167h179m-179 17h179m-179 17h179m-179 17h110" stroke="#b1a996"/>
+    <path d="M240 231v12m-60 0h120M196 167v51m71-51v51"/>
+  </g>
+</svg>

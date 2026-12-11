@@ -3,7 +3,7 @@ title: 在平凡中寻找真实的自我
 description: 生活似乎成了一个无法解开的悖论——我们为了活着而工作，却在工作中逐渐失去了生活。每天清晨被闹钟惊醒，拖着疲惫的身体挤进拥挤的交通工具，面对电脑屏幕度过八小时甚至更长时间，然后带着剩余的精力回家，日复一日，年复一年。这种循环让我们不禁发问：这就是生活的全部吗？
 date: 2024-08-24 21:20:57
 updated: 2024-08-24 10:23:46
-image: https://img.luochenup.top/ordinary.webp
+image: /img/covers/life.svg
 type: story
 categories: [生活]
 tags: [博客]

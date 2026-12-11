@@ -90,7 +90,7 @@ onBeforeUnmount(() => clearTimeout(autoPlayTimeout))
 					</p>
 					<span class="featured-read">阅读全文 <Icon name="ph:arrow-up-right" aria-hidden="true" /></span>
 				</div>
-				<NuxtImg v-if="currentArticle.image" :src="currentArticle.image" :alt="currentArticle.title" class="featured-image" width="180" height="135" loading="lazy" />
+				<ZCover v-if="currentArticle.image" :src="currentArticle.image" alt="" class="featured-image" loading="lazy" />
 			</ZRawLink>
 			<p v-else class="featured-empty">
 				暂时没有精选文章。
@@ -242,9 +242,9 @@ onBeforeUnmount(() => clearTimeout(autoPlayTimeout))
 	width: 30%;
 	height: auto;
 	max-width: 180px;
-	aspect-ratio: 4 / 3;
+	aspect-ratio: 8 / 5;
 	background: var(--c-bg-2);
-	object-fit: cover;
+	object-fit: contain;
 }
 
 .featured-empty {

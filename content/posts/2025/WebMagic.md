@@ -3,7 +3,7 @@ title:  WebMagic-入门
 description: WebMagic是一个简单灵活的 Java 爬虫框架，基于流行的爬虫工具 Scrapy 的设计思想实现。它提供了爬虫开发的核心功能，并遵循"微内核+插件"的设计模式，使得开发者可以灵活扩展功能。
 date: 2025-08-22 01:16:02
 updated: 2025-08-22 03:27:42
-image: https://img.luochenup.top/kun.webp
+image: /img/covers/webmagic.svg
 categories: [代码]
 tags: [后端, 框架]
 recommend: true

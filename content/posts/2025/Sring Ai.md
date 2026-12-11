@@ -3,7 +3,7 @@ title: Spring Ai-入门
 description: 在当今这样一个快速发展的技术时代，人工智能（AI）已经成为各行各业的一种标配。而作为一款主流的Java应用开发框架Spring，肯定会紧跟时代的潮流，所以，推出了Spring Ai
 date: 2025-08-23 01:16:02
 updated: 2025-08-23 03:27:42
-image: https://img.luochenup.top/springai.webp
+image: /img/covers/spring-ai.svg
 categories: [代码]
 tags: [AI编程, 后端, 框架]
 recommend: true

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="300" viewBox="0 0 480 300" fill="none">
+  <title>OceanBase：连接与协作的分布式数据库</title>
+  <path fill="#f2efe7" d="M0 0h480v300H0z"/>
+  <circle cx="241" cy="153" r="87" fill="#dce0dc"/>
+  <g stroke="#c9c3b7" stroke-width="1">
+    <path d="M40 44h400M40 256h400M56 32v236M424 32v236"/>
+    <path d="M121 191 240 87l119 104Z" stroke-dasharray="3 7"/>
+  </g>
+  <g stroke="#6e7873" stroke-width="1.5">
+    <path d="m240 117-109 74m109-74 109 74M158 212h164"/>
+    <g fill="#f8f5ed">
+      <path d="M205 77v47c0 17 70 17 70 0V77z"/>
+      <path d="M96 179v47c0 17 70 17 70 0v-47z"/>
+      <path d="M314 179v47c0 17 70 17 70 0v-47z"/>
+    </g>
+    <g fill="#b6c1b2">
+      <ellipse cx="240" cy="77" rx="35" ry="12"/>
+      <ellipse cx="131" cy="179" rx="35" ry="12"/>
+      <ellipse cx="349" cy="179" rx="35" ry="12"/>
+    </g>
+    <path d="M205 94c0 16 70 16 70 0m-70 16c0 16 70 16 70 0M96 196c0 16 70 16 70 0m-70 16c0 16 70 16 70 0m148-16c0 16 70 16 70 0m-70 16c0 16 70 16 70 0"/>
+    <circle cx="240" cy="212" r="6" fill="#b18b64"/>
+  </g>
+</svg>

@@ -38,7 +38,7 @@ const { copy, copied } = useCopy(shareText)
 		<span v-if="categoryLabel" class="article-category"><Icon :name="categoryIcon" aria-hidden="true" />{{ categoryLabel }}</span>
 		<span v-if="readingTime?.words" class="wordcount">{{ formatNumber(readingTime.words) }} 字</span>
 	</div>
-	<NuxtImg v-if="image" class="post-cover" :src="image" :alt="title" />
+	<ZCover v-if="image" class="post-cover" :src="image" :alt="title" />
 </header>
 </template>
 
@@ -117,9 +117,10 @@ const { copy, copied } = useCopy(shareText)
 .post-cover {
 	display: block;
 	width: 100%;
+	height: auto;
 	max-height: 360px;
 	margin: 0 0 1.5rem;
-	object-fit: cover;
+	object-fit: contain;
 }
 
 @media (max-width: 640px) {

@@ -3,7 +3,7 @@ title: 实战Cursor
 description: Cursor 是基于 VS Code 开发的一款编辑器，它在保留 VS Code 强大功能和熟悉操作体验的同时，专注于集成 AI 技术，帮助开发者更高效地编写代码。
 date: 2025-08-24 02:16:02
 updated: 2025-08-24 04:27:42
-image: https://img.luochenup.top/Canvas-Ruom.webp
+image: /img/covers/cursor.svg
 categories: [代码]
 tags: [AI]
 recommend: 5

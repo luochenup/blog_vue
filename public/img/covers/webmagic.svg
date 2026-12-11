@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="300" viewBox="0 0 480 300" fill="none">
+  <title>WebMagic：从网页连接中采集与整理信息</title>
+  <path fill="#f2efe7" d="M0 0h480v300H0z"/>
+  <circle cx="321" cy="159" r="75" fill="#dce0dc"/>
+  <g stroke="#c9c3b7" stroke-width="1">
+    <path d="M40 44h400M40 256h400M56 32v236M424 32v236"/>
+    <path d="M79 150h322" stroke-dasharray="3 7"/>
+  </g>
+  <g stroke="#6d726b" stroke-width="1.5">
+    <circle cx="166" cy="146" r="63"/>
+    <ellipse cx="166" cy="146" rx="26" ry="63"/>
+    <path d="M106 127h120m-120 38h120m-60-82v126"/>
+    <path d="M229 146h54m-12-8 12 8-12 8"/>
+    <path fill="#f8f5ed" d="M292 83h76v43h-76zM292 136h76v43h-76zM292 189h76v43h-76z"/>
+    <path d="M305 97h16m-16 13h47m-47 40h16m-16 13h47m-47 40h16m-16 13h47" stroke="#a5ac9d"/>
+    <circle cx="166" cy="83" r="5" fill="#b18b64"/>
+    <circle cx="103" cy="146" r="5" fill="#b18b64"/>
+    <circle cx="166" cy="209" r="5" fill="#b18b64"/>
+  </g>
+</svg>
