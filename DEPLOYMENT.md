@@ -2,9 +2,9 @@
 
 发布仓库：[luochenup/blog_vue](https://github.com/luochenup/blog_vue)，分支为 `main`。Vercel 会在该分支更新后自动构建和部署。
 
-- Vercel 项目：<https://vercel.com/luochenups-projects/blog-vue>
+- Vercel 项目：<https://vercel.com/luochenups-projects/luochenup-blog>
 - 当前线上地址：<https://luochenup.cn/>
-- Vercel 备用地址：<https://blog-vue-phi.vercel.app/>
+- Vercel 备用地址：<https://luochenup-blog.vercel.app/>
 
 博客主域名为 `luochenup.cn`；站点地址、作者主页、订阅源与 SEO 元数据统一使用该域名，`www.luochenup.cn` 在 Vercel 以 308 跳转到根域名。图床使用 `img.luochenup.top`，见 [IMAGE_HOSTING.md](./IMAGE_HOSTING.md)。
 
@@ -15,7 +15,7 @@
 | @ | A | 216.198.79.1 | 10 分钟 |
 | www | CNAME | 1d54397e274216db.vercel-dns-017.com | 10 分钟 |
 
-以上两个域名接入 Vercel `blog-vue` 项目，由 Vercel 管理 HTTPS。变更后需确认 Domains 状态、证书和跳转，DNS 目标以该项目当前页面为准。
+以上两个域名接入 Vercel `luochenup-blog` 项目，由 Vercel 管理 HTTPS。变更后需确认 Domains 状态、证书和跳转，DNS 目标以该项目当前页面为准。
 
 在项目根目录使用 Node.js 22 和 pnpm，先安装依赖，再选择检查或发布：
 

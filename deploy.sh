@@ -5,7 +5,7 @@ set -Eeuo pipefail
 PROJECT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd -P)"
 TARGET_REPO="https://github.com/luochenup/blog_vue.git"
 TARGET_BRANCH="main"
-VERCEL_PROJECT_URL="https://vercel.com/luochenups-projects/blog-vue"
+VERCEL_PROJECT_URL="https://vercel.com/luochenups-projects/luochenup-blog"
 SITE_URL="https://luochenup.cn"
 DRY_RUN=false
 SKIP_BUILD=false
