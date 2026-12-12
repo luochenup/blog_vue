@@ -4,19 +4,25 @@
 
 | 用途 | 对外地址 | Vercel 备用地址 |
 | --- | --- | --- |
-| 博客 | https://blog.luochenup.top | https://blog-vue-phi.vercel.app |
+| 博客 | https://luochenup.cn | https://blog-vue-phi.vercel.app |
 | 图床 | https://img.luochenup.top | https://blog-image-umber.vercel.app |
 
 ## DNS 与 HTTPS
 
-域名在 Spaceship 管理，使用 `launch1.spaceship.net`、`launch2.spaceship.net`。以下两条 CNAME 已添加，两个自定义域名均已在对应 Vercel 项目的 Production 环境验证通过，由 Vercel 自动管理 HTTPS 证书。
+博客域名 `luochenup.cn` 在阿里云管理，使用 `dns15.hichina.com`、`dns16.hichina.com`。博客接入 Vercel `blog-vue` 项目，`www.luochenup.cn` 以 308 跳转到 `https://luochenup.cn`。
 
-| 名称 | 类型 | 目标 | TTL |
+| 主机记录 | 类型 | 目标 | TTL |
 | --- | --- | --- | --- |
-| blog | CNAME | 1d54397e274216db.vercel-dns-017.com | 30 分钟 |
+| @ | A | 216.198.79.1 | 10 分钟 |
+| www | CNAME | 1d54397e274216db.vercel-dns-017.com | 10 分钟 |
+
+图床域名 `img.luochenup.top` 继续在 Spaceship 管理，使用 `launch1.spaceship.net`、`launch2.spaceship.net`，接入独立 Vercel `blog-image` 项目。
+
+| 主机记录 | 类型 | 目标 | TTL |
+| --- | --- | --- | --- |
 | img | CNAME | 5500cf665561c9c6.vercel-dns-017.com | 30 分钟 |
 
-Vercel 如提示调整记录，以该项目 Domains 页面给出的目标为准。不要把另一项目的 CNAME 目标互换。
+HTTPS 证书由 Vercel 自动管理，变更后需在对应项目的 Domains 页面检查状态。Vercel 如提示调整记录，以该项目页面给出的目标为准。不要把另一项目的 CNAME 目标互换。
 
 当前使用 Vercel 自带的 CDN，没有另购 CDN 套餐，也没有启用 EdgeOne。自定义域名本身不代表已获得中国大陆节点或改善了国内访问速度，需在实际国内网络中验证。
 

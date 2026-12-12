@@ -15,7 +15,7 @@ const blogConfig = {
 		name: '落尘up',
 		avatar: '/img/avatar.png',
 		email: '969488647@qq.com',
-		homepage: 'https://blog.luochenup.top/',
+		homepage: 'https://luochenup.cn/',
 		bio: 'OceanBase技术工程师，热爱技术分享和生活记录',
 	},
 	
@@ -146,7 +146,7 @@ const blogConfig = {
 	language: 'zh-CN',
 	timeEstablished: '2019-12-07',
 	timezone: 'Asia/Shanghai',
-	url: 'https://blog.luochenup.top/',
+	url: 'https://luochenup.cn/',
 
 	defaultCategory: ['未分类'],
 
@@ -159,10 +159,8 @@ const blogConfig = {
 
 	imageDomains: [
 		// 自动启用本域名的 Nuxt Image
-		// 'www.zhilu.site',
-		// '7.isyangs.cn',
-		'www.luochenup.top',
-		'luochenup.top',
+		'www.luochenup.cn',
+		'luochenup.cn',
 	],
 
 	// 禁止搜索引擎收录的路径
